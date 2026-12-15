@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Cuối Học kì 1 - Lịch sử và Địa lí 7 (KNTT)</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #15803d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.18);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .toolbar {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .action-top {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-retry {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-retry:hover {
+      background: #d97706;
+    }
+
+    .progress-bar-wrap {
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .topic-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #1e40af;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s;
+    }
+
+    .question-card.unanswered-highlight {
+      border: 2px solid #f59e0b;
+    }
+
+    .question-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.15s;
+    }
+
+    .option-label:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    /* Trạng thái sau khi nộp bài */
+    .option-label.correct-choice {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .option-label.wrong-choice {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+      font-weight: 600;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-correct-ans {
+      font-weight: 700;
+      color: var(--success-text);
+    }
+
+    .feedback-explain {
+      margin-top: 4px;
+      color: #334155;
+    }
+
+    .bottom-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+      margin-top: 24px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 32px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-hover);
+    }
+
+    .result-summary {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      display: none;
+    }
+
+    .result-summary.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.25rem; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .action-top { justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ÔN TẬP CUỐI HỌC KÌ 1 – LỊCH SỬ VÀ ĐỊA LÍ 7</h1>
+      <p>Bộ sách Kết nối tri thức với cuộc sống • Hệ thống trắc nghiệm tự luyện &amp; chấm điểm tự động</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <button class="filter-btn active" data-topic="all">Tất cả (25 câu)</button>
+        <button class="filter-btn" data-topic="Chủ đề 1: Địa lí Châu Á và Châu Phi">Chủ đề 1: Địa lí (13 câu)</button>
+        <button class="filter-btn" data-topic="Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á">Chủ đề 2: Lịch sử (12 câu)</button>
+      </div>
+      <div class="action-top">
+        <button class="btn-retry" id="btnRetry" title="Xáo trộn câu hỏi và làm lại từ đầu">↻ Làm lại &amp; Trộn đề</button>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <span id="progressText">Đã làm: 0 / 25 câu</span>
+      <span id="statusText" style="color: #2563eb;">Đang làm bài</span>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="bottom-panel">
+      <button class="btn-submit" id="btnSubmit">Nộp bài &amp; Xem điểm</button>
+      <div class="result-summary" id="resultSummary">
+        <div class="score-big" id="scoreDisplay">Điểm: 0 / 10</div>
+        <div id="detailDisplay">Số câu đúng: 0 / 25</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTION_BANK = [
+      // CHỦ ĐỀ 1: ĐỊA LÍ CHÂU Á VÀ CHÂU PHI
+      {
+        id: "q1",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Dãy núi trẻ cao và hùng vĩ bậc nhất nào tạo thành “nóc nhà của châu Á”?",
+        options: ["Côn Luân", "Thiên Sơn", "Hi-ma-lay-a", "An-tai"],
+        answer: "Hi-ma-lay-a",
+        explanation: "Dãy Hi-ma-lay-a cao và đồ sộ bậc nhất thế giới với đỉnh Ê-vơ-rét (8 848 m), được mệnh danh là “nóc nhà của châu Á”."
+      },
+      {
+        id: "q2",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Diện tích của châu Á (kể cả các đảo) khoảng bao nhiêu?",
+        options: ["Khoảng 30 triệu km²", "Khoảng 44 triệu km²", "Khoảng 10 triệu km²", "Khoảng 24 triệu km²"],
+        answer: "Khoảng 44 triệu km²",
+        explanation: "Châu Á là châu lục rộng lớn nhất thế giới với diện tích khoảng 44 triệu km² (tính cả các đảo)."
+      },
+      {
+        id: "q3",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Địa hình châu Á được phân bố như thế nào?",
+        options: [
+          "Đồng bằng tập trung ở trung tâm, núi cao bao quanh phía ngoài",
+          "Chủ yếu là đồi núi thấp và cao nguyên bằng phẳng",
+          "Núi, cao nguyên cao tập trung ở vùng trung tâm; đồng bằng rộng lớn phân bố chủ yếu ở rìa và ven biển",
+          "Đồng bằng chiếm phần lớn diện tích, kéo dài từ đông sang tây"
+        ],
+        answer: "Núi, cao nguyên cao tập trung ở vùng trung tâm; đồng bằng rộng lớn phân bố chủ yếu ở rìa và ven biển",
+        explanation: "Địa hình châu Á bị chia cắt phức tạp: vùng trung tâm là các hệ thống núi và sơn nguyên cao đồ sộ, bao quanh là các đồng bằng châu thổ rộng lớn ở rìa lục địa."
+      },
+      {
+        id: "q4",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Châu Á là nơi ra đời của bao nhiêu tôn giáo lớn trên thế giới?",
+        options: ["2 tôn giáo lớn", "3 tôn giáo lớn", "4 tôn giáo lớn", "5 tôn giáo lớn"],
+        answer: "4 tôn giáo lớn",
+        explanation: "Châu Á là cái nôi của 4 tôn giáo lớn: Phật giáo, Hin-đu giáo (Ấn Độ giáo), Ki-tô giáo và Hồi giáo."
+      },
+      {
+        id: "q5",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Vì sao khi khai thác khoáng sản cần chú ý bảo vệ môi trường?",
+        options: [
+          "Để tăng sản lượng xuất khẩu khoáng sản hàng năm",
+          "Để tránh gây ô nhiễm môi trường, suy thoái đất, nguồn nước và mất cân bằng sinh thái",
+          "Vì khoáng sản ở châu Á chủ yếu nằm trên bề mặt",
+          "Để giảm chi phí vận chuyển khoáng sản đi xa"
+        ],
+        answer: "Để tránh gây ô nhiễm môi trường, suy thoái đất, nguồn nước và mất cân bằng sinh thái",
+        explanation: "Khai thác khoáng sản thiếu kiểm soát sẽ gây cạn kiệt tài nguyên, ô nhiễm đất, nước, không khí và phá hủy cảnh quan tự nhiên."
+      },
+      {
+        id: "q6",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Năm 2020, dân số châu Á chiếm khoảng bao nhiêu phần trăm dân số thế giới?",
+        options: ["Khoảng 35%", "Khoảng 45%", "Khoảng 60% (gần 60%)", "Khoảng 75%"],
+        answer: "Khoảng 60% (gần 60%)",
+        explanation: "Châu Á là châu lục đông dân nhất thế giới, năm 2020 chiếm gần 60% tổng dân số toàn cầu."
+      },
+      {
+        id: "q7",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Những khu vực nào sau đây có dân cư thưa thớt ở châu Á?",
+        options: [
+          "Đông Á, Nam Á, Đông Nam Á",
+          "Các đồng bằng châu thổ hạ lưu sông lớn",
+          "Vùng núi cao, vùng nội địa khô hạn (hoang mạc) và vùng cực lạnh giá",
+          "Các vùng ven biển thuận lợi giao thông"
+        ],
+        answer: "Vùng núi cao, vùng nội địa khô hạn (hoang mạc) và vùng cực lạnh giá",
+        explanation: "Do điều kiện tự nhiên khắc nghiệt và địa hình hiểm trở nên Bắc Á, Trung Á và Tây Á có mật độ dân số rất thấp."
+      },
+      {
+        id: "q8",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Dân số đông tạo ra khó khăn nào đối với các quốc gia châu Á?",
+        options: [
+          "Thiếu hụt lực lượng lao động trẻ",
+          "Áp lực lên việc làm, giáo dục, y tế, nhà ở, giao thông và môi trường",
+          "Dân số già hóa nhanh chóng trên toàn bộ các quốc gia",
+          "Diện tích đất nông nghiệp mở rộng quá mức"
+        ],
+        answer: "Áp lực lên việc làm, giáo dục, y tế, nhà ở, giao thông và môi trường",
+        explanation: "Quy mô dân số quá đông gây sức ép lớn lên phát triển kinh tế – xã hội, nâng cao chất lượng cuộc sống và bảo vệ tài nguyên môi trường."
+      },
+      {
+        id: "q9",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Địa hình châu Phi có đặc điểm nổi bật nào?",
+        options: [
+          "Chủ yếu là núi trẻ cao và đồ sộ",
+          "Gần như toàn bộ là một cao nguyên khổng lồ, xen kẽ các bồn địa; ít núi cao và đồng bằng thấp",
+          "Bị chia cắt mạnh bởi nhiều hệ thống sông lớn",
+          "Chủ yếu là đồng bằng rộng lớn ở trung tâm"
+        ],
+        answer: "Gần như toàn bộ là một cao nguyên khổng lồ, xen kẽ các bồn địa; ít núi cao và đồng bằng thấp",
+        explanation: "Châu Phi có địa hình tương đối đơn giản, toàn bộ lục địa được coi như một khối cao nguyên khổng lồ cao trung bình khoảng 750 m."
+      },
+      {
+        id: "q10",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Châu Phi nằm giữa hai đại dương nào?",
+        options: [
+          "Thái Bình Dương và Bắc Băng Dương",
+          "Đại Tây Dương và Ấn Độ Dương",
+          "Bắc Băng Dương và Ấn Độ Dương",
+          "Thái Bình Dương và Đại Tây Dương"
+        ],
+        answer: "Đại Tây Dương và Ấn Độ Dương",
+        explanation: "Phía tây châu Phi giáp Đại Tây Dương, phía đông và đông nam giáp Ấn Độ Dương."
+      },
+      {
+        id: "q11",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Thảm thực vật đặc trưng ở môi trường nhiệt đới châu Phi là gì?",
+        options: [
+          "Rừng lá kim (taiga)",
+          "Đài nguyên",
+          "Xavan (cây bụi, cỏ cao) và rừng thưa nhiệt đới",
+          "Rừng mưa nhiệt đới đồng nhất trên toàn lục địa"
+        ],
+        answer: "Xavan (cây bụi, cỏ cao) và rừng thưa nhiệt đới",
+        explanation: "Do lượng mưa giảm dần về phía hai chí tuyến nên thảm thực vật tiêu biểu ở môi trường nhiệt đới châu Phi là xavan và rừng thưa."
+      },
+      {
+        id: "q12",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Đặc điểm nào sau đây KHÔNG thuộc về khí hậu châu Phi?",
+        options: [
+          "Khí hậu khô nóng bậc nhất thế giới",
+          "Nhiệt độ trung bình năm trên 20°C",
+          "Các đới khí hậu phân bố gần như đối xứng qua Xích đạo",
+          "Phần lớn diện tích có khí hậu ôn đới ẩm mưa nhiều quanh năm"
+        ],
+        answer: "Phần lớn diện tích có khí hậu ôn đới ẩm mưa nhiều quanh năm",
+        explanation: "Đại bộ phận lãnh thổ châu Phi nằm giữa hai chí tuyến nên có khí hậu khô nóng bậc nhất thế giới, nhiệt độ trung bình năm trên 20°C và các đới khí hậu đối xứng qua Xích đạo."
+      },
+      {
+        id: "q13",
+        topic: "Chủ đề 1: Địa lí Châu Á và Châu Phi",
+        question: "Đặc điểm tự nhiên nào sau đây đúng với khu vực Nam Á?",
+        options: [
+          "Phía bắc có dãy Hi-ma-lay-a đồ sộ, ở giữa là đồng bằng Ấn – Hằng, phía nam là sơn nguyên Đê-can; khí hậu nhiệt đới gió mùa",
+          "Gồm bán đảo Trung Ấn và quần đảo Mã Lai; phần hải đảo có khí hậu xích đạo",
+          "Địa hình bị chia cắt mạnh, ít đồng bằng ở hải đảo; mùa đông nóng ẩm mưa nhiều",
+          "Toàn bộ khu vực có khí hậu xích đạo quanh năm"
+        ],
+        answer: "Phía bắc có dãy Hi-ma-lay-a đồ sộ, ở giữa là đồng bằng Ấn – Hằng, phía nam là sơn nguyên Đê-can; khí hậu nhiệt đới gió mùa",
+        explanation: "Nam Á có 3 miền địa hình rõ rệt từ bắc xuống nam và chịu ảnh hưởng sâu sắc của khí hậu nhiệt đới gió mùa."
+      },
+
+      // CHỦ ĐỀ 2: LỊCH SỬ CHÂU ÂU, TRUNG QUỐC, ẤN ĐỘ VÀ ĐÔNG NAM Á
+      {
+        id: "q14",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Chính sách xã hội nổi bật của Vương triều Mô-gôn nhằm xây dựng khối hòa hợp dân tộc là gì?",
+        options: [
+          "Chỉ trọng dụng tầng lớp quý tộc Hồi giáo",
+          "Hạn chế sự phân biệt sắc tộc, tôn giáo; ngăn chặn áp bức, bóc lột của quý tộc đối với người dân",
+          "Cấm đoán mọi hoạt động tín ngưỡng dân gian",
+          "Đóng cửa không giao lưu văn hóa với bên ngoài"
+        ],
+        answer: "Hạn chế sự phân biệt sắc tộc, tôn giáo; ngăn chặn áp bức, bóc lột của quý tộc đối với người dân",
+        explanation: "Các hoàng đế kiệt xuất thời Mô-gôn (tiêu biểu là vua A-cơ-ba) đã thi hành nhiều chính sách hòa hợp tôn giáo, sắc tộc để ổn định xã hội Ấn Độ."
+      },
+      {
+        id: "q15",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Ai là vị vua kiệt xuất đã đưa Ấn Độ đạt được bước phát triển mới, xã hội ổn định và đất nước thịnh vượng dưới thời Vương triều Mô-gôn?",
+        options: ["A-sô-ca", "A-cơ-ba", "Tần Thủy Hoàng", "Đường Thái Tông"],
+        answer: "A-cơ-ba",
+        explanation: "Vua A-cơ-ba (trị vì 1556 – 1605) là vị hoàng đế kiệt xuất nhất của Vương triều Mô-gôn ở Ấn Độ."
+      },
+      {
+        id: "q16",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Cuộc đấu tranh vũ trang đầu tiên của nông dân dưới ngọn cờ của tư sản chống phong kiến châu Âu là cuộc khởi nghĩa nào?",
+        options: [
+          "Khởi nghĩa nông dân Giắc-ke ở Pháp",
+          "Khởi nghĩa nông dân Oát Tơ-lơ ở Anh",
+          "Chiến tranh nông dân ở Đức (thế kỉ XVI)",
+          "Khởi nghĩa Khăn Vàng ở Trung Quốc"
+        ],
+        answer: "Chiến tranh nông dân ở Đức (thế kỉ XVI)",
+        explanation: "Chiến tranh nông dân Đức (1524 – 1525) gắn liền với phong trào Cải cách tôn giáo là cuộc đấu tranh vũ trang đầu tiên của nông dân dưới ngọn cờ tư sản chống phong kiến châu Âu."
+      },
+      {
+        id: "q17",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Cơ sở tư tưởng chính thống của giai cấp phong kiến châu Âu là gì?",
+        options: [
+          "Nho giáo",
+          "Đạo Hin-đu",
+          "Thiên Chúa giáo (Giáo hội Thiên Chúa giáo)",
+          "Đạo Lão"
+        ],
+        answer: "Thiên Chúa giáo (Giáo hội Thiên Chúa giáo)",
+        explanation: "Ở Tây Âu thời trung đại, Giáo hội Thiên Chúa giáo nắm quyền lực lớn về kinh tế, chính trị và chi phối toàn bộ đời sống tư tưởng."
+      },
+      {
+        id: "q18",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Bộ sử nổi tiếng dưới thời Hán ở Trung Quốc là tác phẩm nào?",
+        options: [
+          "Sử kí của Tư Mã Thiên",
+          "Đại Việt sử kí toàn thư",
+          "Tư trị thông giám",
+          "Minh thực lục"
+        ],
+        answer: "Sử kí của Tư Mã Thiên",
+        explanation: "Bộ “Sử kí” do Tư Mã Thiên biên soạn thời Tây Hán là bộ thông sử đồ sộ đặt nền móng cho sử học Trung Quốc."
+      },
+      {
+        id: "q19",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Các tác phẩm văn học nổi tiếng của Trung Quốc như Thủy hử, Tây du kí, Tam Quốc diễn nghĩa, Hồng lâu mộng thuộc thể loại nào?",
+        options: [
+          "Thơ Đường luật",
+          "Kịch cổ điển",
+          "Tiểu thuyết (tiểu thuyết chương hồi thời Minh – Thanh)",
+          "Sử thi anh hùng"
+        ],
+        answer: "Tiểu thuyết (tiểu thuyết chương hồi thời Minh – Thanh)",
+        explanation: "Đây là “tứ đại danh tác” thuộc thể loại tiểu thuyết chương hồi đạt đỉnh cao rực rỡ dưới thời Minh – Thanh."
+      },
+      {
+        id: "q20",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Bộ phim Tây Du Kí (sản xuất năm 1986) được lấy cảm hứng từ tiểu thuyết cùng tên của nhà văn nào?",
+        options: ["La Quán Trung", "Thi Nại Am", "Ngô Thừa Ân", "Tào Tuyết Cần"],
+        answer: "Ngô Thừa Ân",
+        explanation: "Ngô Thừa Ân là tác giả tiểu thuyết “Tây du kí” nổi tiếng thời nhà Minh."
+      },
+      {
+        id: "q21",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Tuyến đường giao thương kết nối phương Đông và phương Tây được hình thành và phát triển mạnh dưới thời Đường được gọi là gì?",
+        options: [
+          "Con đường Tơ lụa",
+          "Con đường Gia vị",
+          "Tuyến hàng hải Ấn Độ Dương",
+          "Đường xuyên lục địa Á – Âu hiện đại"
+        ],
+        answer: "Con đường Tơ lụa",
+        explanation: "Con đường Tơ lụa là mạng lưới tuyến đường thương mại trên bộ và trên biển nối liền Trung Quốc với Tây Á và châu Âu."
+      },
+      {
+        id: "q22",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Chữ Phạn của Ấn Độ có ảnh hưởng sâu rộng đến chữ viết của các nước ở khu vực nào?",
+        options: ["Tây Âu và Bắc Âu", "Đông Nam Á", "Bắc Mỹ và Nam Mỹ", "Châu Đại Dương"],
+        answer: "Đông Nam Á",
+        explanation: "Chữ Phạn được truyền bá sang Đông Nam Á, trở thành cơ sở sáng tạo chữ viết cổ của nhiều dân tộc như Chăm, Khơ-me, Thái, Lào, Miến Điện..."
+      },
+      {
+        id: "q23",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Công trình kiến trúc nào ở Ấn Độ được mệnh danh là “nấm mộ, lăng mộ đẹp nhất thế gian”?",
+        options: ["Tháp Khê-ốp", "Lăng Ta-giơ Ma-han", "Angkor Wat", "Vạn Lí Trường Thành"],
+        answer: "Lăng Ta-giơ Ma-han",
+        explanation: "Lăng Ta-giơ Ma-han xây dựng bằng đá cẩm thạch trắng dưới thời Vương triều Mô-gôn là kiệt tác kiến trúc Hồi giáo – Ấn Độ."
+      },
+      {
+        id: "q24",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Đoạn tư liệu về cột sắt ở Đê-li (cao 7,25 m, đúc từ thế kỉ V, trải qua hơn 1 600 năm hầu như vẫn không han rỉ) phản ánh điều gì?",
+        options: [
+          "Sự phát triển cao của kĩ thuật luyện kim cổ – trung đại Ấn Độ",
+          "Trình độ đóng tàu vượt đại dương của người Ấn Độ",
+          "Sự suy tàn của văn hóa Ấn Độ thời cổ đại",
+          "Ảnh hưởng của kĩ thuật làm gốm sứ Trung Hoa"
+        ],
+        answer: "Sự phát triển cao của kĩ thuật luyện kim cổ – trung đại Ấn Độ",
+        explanation: "Cột sắt Đê-li có độ tinh khiết cao và chống ăn mòn vượt trội, minh chứng cho trình độ luyện kim xuất sắc của người Ấn Độ xưa."
+      },
+      {
+        id: "q25",
+        topic: "Chủ đề 2: Lịch sử Châu Âu, Trung Quốc, Ấn Độ và Đông Nam Á",
+        question: "Nhận định nào sau đây ĐÚNG về lịch sử Đông Nam Á và Ấn Độ từ thế kỉ IV đến thế kỉ XVI?",
+        options: [
+          "Đầu thế kỉ XV, vương quốc Ma-lắc-ca thành lập và phát triển thịnh vượng ở Đông Nam Á",
+          "Dưới thời Gúp-ta, đạo Hồi trở thành quốc giáo duy nhất của Ấn Độ",
+          "Thời Lan Xang ở Lào, kinh tế chủ yếu dựa vào trồng lúa nước ở đồng bằng châu thổ rộng lớn",
+          "Từ thế kỉ X đến thế kỉ XIII, các vương quốc Đông Nam Á bước vào thời kì suy vong hoàn toàn"
+        ],
+        answer: "Đầu thế kỉ XV, vương quốc Ma-lắc-ca thành lập và phát triển thịnh vượng ở Đông Nam Á",
+        explanation: "Đầu thế kỉ XV, vương quốc Ma-lắc-ca ra đời bên eo biển Ma-lắc-ca và nhanh chóng trở thành trung tâm giao thương hàng hải sầm uất bậc nhất Đông Nam Á."
+      }
+    ];
+
+    const STORAGE_KEY = "lsdl7_ontap_hk1_state_v1";
+    const FIXED_OPTIONS = ["Tất cả đều đúng", "Cả a, b đúng", "Cả A và B đều đúng", "Tất cả các đáp án trên"];
+
+    let state = {
+      topic: "all",
+      order: [],
+      shuffledOptions: {},
+      userAnswers: {},
+      submitted: false
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function shuffleOptionsSmart(options) {
+      const fixed = [];
+      const normal = [];
+      options.forEach(opt => {
+        if (FIXED_OPTIONS.some(f => opt.trim().toLowerCase() === f.toLowerCase())) {
+          fixed.push(opt);
+        } else {
+          normal.push(opt);
+        }
+      });
+      return [...shuffleArray(normal), ...fixed];
+    }
+
+    function initNewSession(topic = "all") {
+      const filtered = topic === "all"
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => q.topic === topic);
+
+      const shuffledQs = shuffleArray(filtered);
+      const order = shuffledQs.map(q => q.id);
+      const shuffledOptions = {};
+
+      shuffledQs.forEach(q => {
+        shuffledOptions[q.id] = shuffleOptionsSmart(q.options);
+      });
+
+      state = {
+        topic,
+        order,
+        shuffledOptions,
+        userAnswers: {},
+        submitted: false
+      };
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        initNewSession("all");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.order) || parsed.order.length === 0) {
+          initNewSession("all");
+        } else {
+          state = parsed;
+        }
+      } catch {
+        initNewSession("all");
+      }
+    }
+
+    function updateProgress() {
+      const total = state.order.length;
+      const answeredCount = state.order.filter(id => state.userAnswers[id] !== undefined).length;
+      document.getElementById("progressText").textContent = `Đã làm: ${answeredCount} / ${total} câu`;
+      const statusEl = document.getElementById("statusText");
+      if (state.submitted) {
+        statusEl.textContent = "Đã nộp bài";
+        statusEl.style.color = "#16a34a";
+      } else {
+        statusEl.textContent = "Đang làm bài";
+        statusEl.style.color = "#2563eb";
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      // Cập nhật nút lọc chủ đề
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.topic === state.topic);
+      });
+
+      const letters = ["A", "B", "C", "D"];
+
+      state.order.forEach((qId, idx) => {
+        const qObj = QUESTION_BANK.find(item => item.id === qId);
+        if (!qObj) return;
+
+        const opts = state.shuffledOptions[qId] || qObj.options;
+        const chosen = state.userAnswers[qId];
+
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `card-${qId}`;
+
+        const badge = document.createElement("div");
+        badge.className = "topic-badge";
+        badge.textContent = qObj.topic;
+        card.appendChild(badge);
+
+        const title = document.createElement("div");
+        title.className = "question-title";
+        title.textContent = `Câu ${idx + 1}. ${qObj.question}`;
+        card.appendChild(title);
+
+        const optList = document.createElement("div");
+        optList.className = "options-list";
+
+        opts.forEach((optText, optIdx) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `question_${qId}`;
+          radio.value = optText;
+          radio.checked = chosen === optText;
+          radio.disabled = state.submitted;
+
+          radio.addEventListener("change", () => {
+            state.userAnswers[qId] = optText;
+            card.classList.remove("unanswered-highlight");
+            saveState();
+            updateProgress();
+          });
+
+          if (state.submitted) {
+            if (optText === qObj.answer) {
+              label.classList.add("correct-choice");
+            } else if (chosen === optText && optText !== qObj.answer) {
+              label.classList.add("wrong-choice");
+            }
+          }
+
+          const span = document.createElement("span");
+          span.innerHTML = `<strong>${letters[optIdx]}.</strong> ${optText}`;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          optList.appendChild(label);
+        });
+
+        card.appendChild(optList);
+
+        // Hộp đáp án đúng và giải thích sau khi nộp
+        const fb = document.createElement("div");
+        fb.className = "feedback-box" + (state.submitted ? " show" : "");
+        const correctIdx = opts.indexOf(qObj.answer);
+        const correctLetter = correctIdx >= 0 ? letters[correctIdx] + ". " : "";
+        fb.innerHTML = `
+          <div class="feedback-correct-ans">Đáp án đúng là: ${correctLetter}${qObj.answer}</div>
+          <div class="feedback-explain"><em>Giải thích:</em> ${qObj.explanation}</div>
+        `;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+
+      // Hiển thị kết quả tổng hợp nếu đã nộp
+      const summaryEl = document.getElementById("resultSummary");
+      if (state.submitted) {
+        let correctCount = 0;
+        state.order.forEach(qId => {
+          const qObj = QUESTION_BANK.find(item => item.id === qId);
+          if (qObj && state.userAnswers[qId] === qObj.answer) {
+            correctCount++;
+          }
+        });
+        const total = state.order.length;
+        const score = ((correctCount / total) * 10).toFixed(2).replace(/\.00$/, "");
+        document.getElementById("scoreDisplay").textContent = `Điểm: ${score} / 10`;
+        document.getElementById("detailDisplay").textContent = `Số câu trả lời đúng: ${correctCount} / ${total} câu`;
+        summaryEl.classList.add("show");
+      } else {
+        summaryEl.classList.remove("show");
+      }
+
+      updateProgress();
+    }
+
+    // Chuyển chủ đề
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const selectedTopic = btn.dataset.topic;
+        if (selectedTopic === state.topic && !state.submitted) return;
+        initNewSession(selectedTopic);
+        renderQuiz();
+      });
+    });
+
+    // Nút làm lại & trộn đề
+    document.getElementById("btnRetry").addEventListener("click", () => {
+      initNewSession(state.topic);
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Nút nộp bài
+    document.getElementById("btnSubmit").addEventListener("click", () => {
+      if (state.submitted) return;
+
+      const unansweredIds = state.order.filter(id => state.userAnswers[id] === undefined);
+      if (unansweredIds.length > 0) {
+        unansweredIds.forEach(id => {
+          const el = document.getElementById(`card-${id}`);
+          if (el) el.classList.add("unanswered-highlight");
+        });
+        const firstEl = document.getElementById(`card-${unansweredIds[0]}`);
+        if (firstEl) firstEl.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        const confirmSubmit = confirm(`Bạn còn ${unansweredIds.length} câu chưa chọn đáp án (đã đánh dấu viền vàng). Bạn vẫn muốn nộp bài chứ?`);
+        if (!confirmSubmit) return;
+      }
+
+      state.submitted = true;
+      saveState();
+      renderQuiz();
+      document.getElementById("resultSummary").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // Khởi chạy
+    loadState();
+    renderQuiz();
+  </script>
+</body>
+</html>
