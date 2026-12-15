@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm Toán 7 – Cuối Học Kì I</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --bg: #f0f9ff;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #4ade80;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #f87171;
+      --warn-bg: #fefce8;
+      --warn-border: #facc15;
+      --shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 280px);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #0369a1 0%, #0d9488 100%);
+      color: #ffffff;
+      padding: 24px 16px 28px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(3, 105, 161, 0.18);
+    }
+
+    .app-header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .app-header h1 {
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .app-header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Container */
+    .container {
+      max-width: 880px;
+      margin: -16px auto 0;
+      padding: 0 14px;
+    }
+
+    /* Control Bar */
+    .control-panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      margin-bottom: 18px;
+    }
+
+    .control-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .exam-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-shuffle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-shuffle:hover {
+      background: var(--teal-light);
+      border-color: var(--teal);
+      color: #0f766e;
+    }
+
+    .progress-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Banner alert (non-blocking notification) */
+    .toast-banner {
+      display: none;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toast-banner.show {
+      display: flex;
+    }
+
+    .toast-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-mini-scroll {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .btn-mini-force {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    /* Result Summary Card */
+    .result-card {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--primary);
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0f2fe, #ccfbf1);
+      border: 4px solid var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .score-num {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .score-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .result-msg {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto 14px;
+    }
+
+    .stat-box {
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .stat-correct {
+      background: var(--success-bg);
+      color: #15803d;
+      border: 1px solid var(--success-border);
+    }
+
+    .stat-wrong {
+      background: var(--danger-bg);
+      color: #b91c1c;
+      border: 1px solid var(--danger-border);
+    }
+
+    .stat-unanswered {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Question Cards */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      border: 2px solid #e2e8f0;
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.is-correct {
+      border-color: var(--success);
+      background: #fcfffd;
+    }
+
+    .q-card.is-wrong {
+      border-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .q-source {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-status-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-status-tag.ok {
+      background: var(--success-bg);
+      color: #15803d;
+    }
+
+    .q-status-tag.err {
+      background: var(--danger-bg);
+      color: #b91c1c;
+    }
+
+    .q-text {
+      font-size: 1.03rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* SVG Illustration box */
+    .q-figure {
+      margin: 10px auto 14px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    .q-figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.98rem;
+      color: var(--text);
+      transition: all 0.15s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .option-item:hover:not(.locked) {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .option-item.selected:not(.locked) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .option-item.selected:not(.locked) .opt-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .opt-content {
+      flex: 1;
+    }
+
+    .opt-mark {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    /* Graded option states */
+    .option-item.locked {
+      cursor: default;
+    }
+
+    .option-item.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-item.opt-correct .opt-letter {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .option-item.opt-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .option-item.opt-wrong .opt-letter {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Explanation box (shown when wrong or unanswered) */
+    .explanation-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 11px;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .correct-answer-line {
+      color: #15803d;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .exp-title {
+      font-weight: 700;
+      color: #854d0e;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Math Typography Formatting */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.9em;
+      line-height: 1.05;
+    }
+
+    .frac .num {
+      border-bottom: 1.4px solid currentColor;
+      padding: 0 3px 1px;
+    }
+
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .sqrt-rad {
+      border-top: 1.4px solid currentColor;
+      padding: 0 2px;
+      margin-left: 1px;
+    }
+
+    .hat {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hat::before {
+      content: "ˆ";
+      position: absolute;
+      top: -0.58em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.95em;
+      font-weight: 700;
+    }
+
+    /* Submit Section */
+    .submit-area {
+      margin-top: 24px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-retry-bottom {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-retry-bottom:hover {
+      background: var(--primary-light);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding: 0 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="badge">TOÁN LỚP 7 • CHƯƠNG TRÌNH GDPT 2018</div>
+    <h1>Ôn Tập Trắc Nghiệm Cuối Học Kì I</h1>
+    <p>Hệ thống 40 câu hỏi chuẩn hóa (Đề 1 – Đề 5), chấm điểm tự động và giải thích chi tiết theo Sách giáo khoa &amp; Sách giáo viên Toán 7.</p>
+  </header>
+
+  <main class="container">
+    <!-- Control Panel -->
+    <section class="control-panel" aria-label="Bảng điều khiển bài làm">
+      <div class="control-top">
+        <div class="exam-tabs" id="examTabs">
+          <button class="tab-btn active" data-exam="all">Tất cả 5 đề (40 câu)</button>
+          <button class="tab-btn" data-exam="1">Đề 1 (8 câu)</button>
+          <button class="tab-btn" data-exam="2">Đề 2 (8 câu)</button>
+          <button class="tab-btn" data-exam="3">Đề 3 (8 câu)</button>
+          <button class="tab-btn" data-exam="4">Đề 4 (8 câu)</button>
+          <button class="tab-btn" data-exam="5">Đề 5 (8 câu)</button>
+        </div>
+
+        <div class="action-group">
+          <button class="btn-shuffle" id="btnResetShuffle" title="Làm lại bài và đảo thứ tự câu hỏi, đáp án">
+            <span>↻</span> Làm lại (Đảo câu &amp; đáp án)
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span id="progressText">Đã làm: <strong>0 / 40</strong> câu</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <span id="savedIndicator" style="font-size: 0.8rem; color: #0d9488;">● Tự động lưu</span>
+      </div>
+    </section>
+
+    <!-- Non-blocking Unanswered Warning Banner -->
+    <div class="toast-banner" id="unansweredBanner" role="alert">
+      <span id="unansweredText">Bạn còn một số câu chưa chọn đáp án.</span>
+      <div class="toast-actions">
+        <button class="btn-mini btn-mini-scroll" id="btnScrollUnanswered">Tới câu chưa làm</button>
+        <button class="btn-mini btn-mini-force" id="btnForceSubmit">Vẫn nộp bài</button>
+      </div>
+    </div>
+
+    <!-- Result Summary Card -->
+    <section class="result-card" id="resultCard" aria-live="polite">
+      <div class="score-circle">
+        <span class="score-num" id="scoreValue">0.0</span>
+        <span class="score-label">THANG ĐIỂM 10</span>
+      </div>
+      <div class="result-msg" id="resultMessage">Kết quả bài làm của bạn</div>
+      <div class="stats-grid">
+        <div class="stat-box stat-correct">✓ Đúng: <span id="statCorrect">0</span></div>
+        <div class="stat-box stat-wrong">✗ Sai: <span id="statWrong">0</span></div>
+        <div class="stat-box stat-unanswered">○ Chưa làm: <span id="statUnanswered">0</span></div>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        Xem chi tiết từng câu bên dưới. Các câu làm sai hoặc bỏ trống đều có <strong>đáp án đúng</strong> và <strong>giải thích theo SGK Toán 7</strong>.
+      </p>
+    </section>
+
+    <!-- Questions Container -->
+    <section class="question-list" id="questionList"></section>
+
+    <!-- Bottom Submit Controls -->
+    <div class="submit-area">
+      <button class="btn-submit" id="btnSubmit">Nộp bài &amp; Chấm điểm</button>
+      <button class="btn-retry-bottom" id="btnRetryBottom" style="display: none;">↻ Làm lại đề này</button>
+    </div>
+
+    <footer>
+      Biên soạn &amp; chuẩn hóa theo Chương trình GDPT 2018 – Môn Toán lớp 7 (Học kì I).
+    </footer>
+  </main>
+
+  <script>
+    // Helper HTML formatters for clean mathematical notation
+    const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    const sqrt = (v) => `<span class="sqrt">√<span class="sqrt-rad">${v}</span></span>`;
+    const hat = (v) => `<span class="hat">${v}</span>`;
+
+    // SVG Illustrations for geometry questions
+    const SVG_DE1_C5 = `
+      <div class="q-figure" aria-label="Hình 1: Hai đường thẳng a, b bị cắt bởi đường thẳng c tại A và B">
+        <svg viewBox="0 0 360 215" xmlns="http://www.w3.org/2000/svg">
+          <!-- Line a -->
+          <line x1="25" y1="62" x2="335" y2="62" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="32" y="50" font-size="18" font-weight="800" fill="#0f172a" font-family="serif">a</text>
+          <!-- Line b -->
+          <line x1="25" y1="152" x2="335" y2="152" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="32" y="140" font-size="18" font-weight="800" fill="#0f172a" font-family="serif">b</text>
+          <!-- Transversal c -->
+          <line x1="262" y1="14" x2="132" y2="202" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="270" y="25" font-size="18" font-weight="800" fill="#0284c7" font-family="serif">c</text>
+
+          <!-- Intersection A (approx 229, 62) -->
+          <circle cx="229" cy="62" r="3.5" fill="#dc2626"/>
+          <text x="195" y="34" font-size="17" font-weight="800" fill="#dc2626" font-family="serif">A</text>
+          <text x="242" y="53" font-size="15" font-weight="700" fill="#0f172a">1</text>
+          <text x="206" y="53" font-size="15" font-weight="700" fill="#0f172a">2</text>
+          <text x="197" y="81" font-size="15" font-weight="700" fill="#0f172a">3</text>
+          <text x="234" y="81" font-size="15" font-weight="700" fill="#0f172a">4</text>
+
+          <!-- Intersection B (approx 167, 152) -->
+          <circle cx="167" cy="152" r="3.5" fill="#dc2626"/>
+          <text x="193" y="196" font-size="17" font-weight="800" fill="#dc2626" font-family="serif">B</text>
+          <text x="180" y="143" font-size="15" font-weight="700" fill="#0f172a">1</text>
+          <text x="145" y="143" font-size="15" font-weight="700" fill="#0f172a">2</text>
+          <text x="136" y="172" font-size="15" font-weight="700" fill="#0f172a">3</text>
+          <text x="172" y="172" font-size="15" font-weight="700" fill="#0f172a">4</text>
+
+          <text x="180" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">Hình 1</text>
+        </svg>
+      </div>
+    `;
+
+    const SVG_DE3_C7 = `
+      <div class="q-figure" aria-label="Hai đường thẳng AB và CD cắt nhau tại M, góc AMD bằng 40 độ">
+        <svg viewBox="0 0 360 195" xmlns="http://www.w3.org/2000/svg">
+          <!-- Line AB -->
+          <line x1="48" y1="36" x2="312" y2="160" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Line CD -->
+          <line x1="48" y1="160" x2="312" y2="36" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Intersection M (180, 98) -->
+          <circle cx="180" cy="98" r="3.8" fill="#0284c7"/>
+          <!-- Angle AMD arc (left side, between ray MA and ray MD) -->
+          <path d="M 144 81 A 40 40 0 0 0 144 115" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+          <text x="108" y="103" font-size="16" font-weight="800" fill="#dc2626">40°</text>
+
+          <!-- Labels -->
+          <text x="34" y="34" font-size="17" font-weight="800" fill="#0f172a" font-family="serif">A</text>
+          <text x="316" y="168" font-size="17" font-weight="800" fill="#0f172a" font-family="serif">B</text>
+          <text x="316" y="34" font-size="17" font-weight="800" fill="#0f172a" font-family="serif">C</text>
+          <text x="32" y="168" font-size="17" font-weight="800" fill="#0f172a" font-family="serif">D</text>
+          <text x="180" y="126" text-anchor="middle" font-size="17" font-weight="800" fill="#0284c7" font-family="serif">M</text>
+        </svg>
+      </div>
+    `;
+
+    const SVG_DE4_C8 = `
+      <div class="q-figure" aria-label="Hình 1: Đường thẳng c cắt a và b tạo hai góc so le trong bằng 45 độ">
+        <svg viewBox="0 0 360 205" xmlns="http://www.w3.org/2000/svg">
+          <!-- Line a -->
+          <line x1="25" y1="56" x2="335" y2="56" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="32" y="44" font-size="18" font-weight="800" fill="#0f172a" font-family="serif">a</text>
+          <!-- Line b -->
+          <line x1="25" y1="146" x2="335" y2="146" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="32" y="134" font-size="18" font-weight="800" fill="#0f172a" font-family="serif">b</text>
+          <!-- Transversal c (45 deg slope) -->
+          <line x1="265" y1="16" x2="115" y2="186" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="273" y="26" font-size="18" font-weight="800" fill="#0284c7" font-family="serif">c</text>
+
+          <!-- Top intersection (230, 56): bottom-left angle 45 deg -->
+          <path d="M 196 56 A 34 34 0 0 0 207 81" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+          <text x="163" y="83" font-size="15" font-weight="800" fill="#dc2626">45°</text>
+
+          <!-- Bottom intersection (150, 146): top-right angle 45 deg -->
+          <path d="M 184 146 A 34 34 0 0 0 173 121" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+          <text x="186" y="137" font-size="15" font-weight="800" fill="#dc2626">45°</text>
+
+          <text x="180" y="199" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">Hình 1</text>
+        </svg>
+      </div>
+    `;
+
+    // Complete 40-question dataset (Đề 1 - Đề 5)
+    const QUESTIONS_BANK = [
+      // ==================== ĐỀ 1 ====================
+      {
+        id: "D1_Q1",
+        exam: 1,
+        num: 1,
+        question: "Khẳng định nào sau đây là <strong>sai</strong>?",
+        options: [
+          `−${sqrt("2")} &lt; ${sqrt("3")}`,
+          `${sqrt("10")} &lt; −3`,
+          `${sqrt("2")} &gt; 0`,
+          `−${sqrt("2")} &lt; 0`
+        ],
+        correctIndex: 1,
+        explanation: `Theo SGK Toán 7 (<em>Bài: Số vô tỉ. Căn bậc hai số học</em>), căn bậc hai số học của một số <em>a</em> không âm luôn là số không âm (${sqrt("a")} &ge; 0). Vì ${sqrt("10")} &gt; 0 &gt; −3 nên khẳng định ${sqrt("10")} &lt; −3 là <strong>sai</strong>.`
+      },
+      {
+        id: "D1_Q2",
+        exam: 1,
+        num: 2,
+        question: "Tất cả các giá trị của <em>x</em> để |<em>x</em>| = 5 là:",
+        options: [
+          "<em>x</em> = 5",
+          "<em>x</em> = −5",
+          "<em>x</em> = 25",
+          "<em>x</em> = 5 hoặc <em>x</em> = −5"
+        ],
+        correctIndex: 3,
+        explanation: "Theo SGK Toán 7 (<em>Bài: Giá trị tuyệt đối của một số thực</em>), với số thực <em>a</em> &gt; 0 thì |<em>x</em>| = <em>a</em> &hArr; <em>x</em> = <em>a</em> hoặc <em>x</em> = −<em>a</em>. Do đó |<em>x</em>| = 5 &hArr; <em>x</em> = 5 hoặc <em>x</em> = −5."
+      },
+      {
+        id: "D1_Q3",
+        exam: 1,
+        num: 3,
+        question: "Trong các số sau, số nào là số vô tỉ?",
+        options: [
+          "−7",
+          "4,2",
+          `${sqrt("11")}`,
+          `${frac(5, 3)}`
+        ],
+        correctIndex: 2,
+        explanation: `Theo SGK &amp; SGV Toán 7, số vô tỉ là số viết được dưới dạng số thập phân vô hạn không tuần hoàn. Các số −7 = ${frac("−7", 1)}; 4,2 = ${frac(21, 5)}; ${frac(5, 3)} đều là số hữu tỉ. Số 11 không là số chính phương nên ${sqrt("11")} = 3,31662479... là số vô tỉ.`
+      },
+      {
+        id: "D1_Q4",
+        exam: 1,
+        num: 4,
+        question: `Cho biết <em>a</em> = ${sqrt("7")} = 2,64575... Làm tròn <em>a</em> đến hàng phần nghìn ta được kết quả:`,
+        options: [
+          "2,646",
+          "2,64",
+          "2,6",
+          "2,65"
+        ],
+        correctIndex: 0,
+        explanation: "Theo quy tắc làm tròn số trong SGK Toán 7: Chữ số hàng phần nghìn của 2,64575... là 5; chữ số ngay bên phải (hàng phần chục nghìn) là 7 &gt; 5 nên ta cộng thêm 1 vào chữ số hàng phần nghìn (5 + 1 = 6) và bỏ các chữ số thập phân phía sau, được <strong>2,646</strong>."
+      },
+      {
+        id: "D1_Q5",
+        exam: 1,
+        num: 5,
+        question: "Quan sát Hình 1, ta có hai góc so le trong là:",
+        svg: SVG_DE1_C5,
+        options: [
+          `${hat("A")}<sub>1</sub> và ${hat("B")}<sub>1</sub>`,
+          `${hat("A")}<sub>4</sub> và ${hat("B")}<sub>2</sub>`,
+          `${hat("A")}<sub>1</sub> và ${hat("B")}<sub>3</sub>`,
+          `${hat("A")}<sub>1</sub> và ${hat("B")}<sub>2</sub>`
+        ],
+        correctIndex: 1,
+        explanation: `Theo SGK Toán 7 (<em>Bài: Các góc ở vị trí đặc biệt</em>), trên Hình 1, hai góc nằm ở miền trong giữa hai đường thẳng <em>a, b</em> và ở hai phía khác nhau của đường thẳng <em>c</em> là cặp góc so le trong ${hat("A")}<sub>4</sub> và ${hat("B")}<sub>2</sub> (cũng như cặp ${hat("A")}<sub>3</sub> và ${hat("B")}<sub>1</sub>).`
+      },
+      {
+        id: "D1_Q6",
+        exam: 1,
+        num: 6,
+        question: "Đường thẳng <em>d</em> là đường trung trực của đoạn thẳng <em>AB</em> khi:",
+        options: [
+          "đường thẳng <em>d</em> cắt đoạn thẳng <em>AB</em>.",
+          "đường thẳng <em>d</em> vuông góc với <em>AB</em> tại trung điểm của đoạn thẳng <em>AB</em>.",
+          "đường thẳng <em>d</em> vuông góc với đoạn thẳng <em>AB</em>.",
+          "đường thẳng <em>d</em> đi qua trung điểm của đoạn thẳng <em>AB</em>."
+        ],
+        correctIndex: 1,
+        explanation: "Theo định nghĩa trong SGK Toán 7 (<em>Bài: Đường trung trực của một đoạn thẳng</em>): Đường thẳng vuông góc với một đoạn thẳng tại trung điểm của nó được gọi là đường trung trực của đoạn thẳng đó."
+      },
+      {
+        id: "D1_Q7",
+        exam: 1,
+        num: 7,
+        question: "Chọn câu trả lời đúng. Trong định lí: <em>\"Nếu một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng kia.\"</em> Ta có giả thiết là:",
+        options: [
+          "\"Nếu một đường thẳng vuông góc\".",
+          "\"Nó cũng vuông góc với đường thẳng kia\".",
+          "\"Nếu một đường thẳng vuông góc với một trong hai đường thẳng song song thì nó cũng vuông góc với đường thẳng kia\".",
+          "\"Một đường thẳng vuông góc với một trong hai đường thẳng song song\"."
+        ],
+        correctIndex: 3,
+        explanation: "Theo SGK &amp; SGV Toán 7 (<em>Bài: Định lí và chứng minh định lí</em>), khi định lí phát biểu dưới dạng <em>\"Nếu ... thì ...\"</em>, phần nằm giữa từ <em>\"Nếu\"</em> và từ <em>\"thì\"</em> là giả thiết (GT): <strong>\"Một đường thẳng vuông góc với một trong hai đường thẳng song song\"</strong>."
+      },
+      {
+        id: "D1_Q8",
+        exam: 1,
+        num: 8,
+        question: `Tam giác <em>ABC</em> cân tại <em>A</em>, có ${hat("B")} = 70° thì số đo góc <em>C</em> bằng bao nhiêu?`,
+        options: [
+          "80°",
+          "70°",
+          "100°",
+          "40°"
+        ],
+        correctIndex: 1,
+        explanation: `Theo tính chất tam giác cân trong SGK Toán 7: Trong một tam giác cân, hai góc ở đáy bằng nhau. Vì &Delta;<em>ABC</em> cân tại <em>A</em> nên hai góc ở đáy bằng nhau: ${hat("C")} = ${hat("B")} = 70°.`
+      },
+
+      // ==================== ĐỀ 2 ====================
+      {
+        id: "D2_Q1",
+        exam: 2,
+        num: 1,
+        question: `Số đối của số −${frac(1, 3)} là:`,
+        options: [
+          "−3",
+          `${frac(1, 3)}`,
+          `${frac(1, "−3")}`,
+          "3"
+        ],
+        correctIndex: 1,
+        explanation: `Theo SGK Toán 7 (<em>Bài: Tập hợp các số hữu tỉ</em>), hai số đối nhau có tổng bằng 0. Số đối của −${frac(1, 3)} là −(−${frac(1, 3)}) = ${frac(1, 3)}.`
+      },
+      {
+        id: "D2_Q2",
+        exam: 2,
+        num: 2,
+        question: "Trong các số sau đây, số nào là số vô tỉ?",
+        options: [
+          `${sqrt("5")}`,
+          `−${frac(3, 8)}`,
+          `${sqrt("7<sup>2</sup>")}`,
+          "2,(7)"
+        ],
+        correctIndex: 0,
+        explanation: `Ta có −${frac(3, 8)} là phân số (số hữu tỉ); ${sqrt("7<sup>2</sup>")} = 7 là số tự nhiên (số hữu tỉ); 2,(7) là số thập phân vô hạn tuần hoàn (số hữu tỉ). Chỉ có ${sqrt("5")} = 2,2360679... là số thập phân vô hạn không tuần hoàn nên là số vô tỉ.`
+      },
+      {
+        id: "D2_Q3",
+        exam: 2,
+        num: 3,
+        question: `Biết ${sqrt("x")} = 16 thì <em>x</em> bằng:`,
+        options: [
+          "<em>x</em> = 8",
+          "<em>x</em> = 32",
+          "<em>x</em> = 4",
+          "<em>x</em> = 256"
+        ],
+        correctIndex: 3,
+        explanation: `Theo định nghĩa căn bậc hai số học trong SGK Toán 7: Với <em>x</em> &ge; 0, ${sqrt("x")} = 16 &hArr; <em>x</em> = 16<sup>2</sup> = 256. (Tránh nhầm lẫn với ${sqrt("16")} = 4).`
+      },
+      {
+        id: "D2_Q4",
+        exam: 2,
+        num: 4,
+        question: "Kết quả làm tròn số 15,3426 với độ chính xác 0,005 là:",
+        options: [
+          "15,343",
+          "15,34",
+          "15,3",
+          "15,342"
+        ],
+        correctIndex: 1,
+        explanation: "Theo quy tắc làm tròn theo độ chính xác (SGK &amp; SGV Toán 7): Độ chính xác <em>d</em> = 0,005 có chữ số khác 0 đầu tiên ở hàng phần nghìn nên ta làm tròn đến hàng liền trước là hàng phần trăm. Chữ số hàng phần trăm của 15,3426 là 4, chữ số kế sau là 2 &lt; 5 nên giữ nguyên, được <strong>15,34</strong>."
+      },
+      {
+        id: "D2_Q5",
+        exam: 2,
+        num: 5,
+        question: "Cho &Delta;<em>MNP</em> = &Delta;<em>ABC</em>. Chọn câu <strong>sai</strong>:",
+        options: [
+          "<em>AB</em> = <em>MN</em>",
+          "<em>AC</em> = <em>NP</em>",
+          `${hat("A")} = ${hat("M")}`,
+          "<em>MP</em> = <em>AC</em>"
+        ],
+        correctIndex: 1,
+        explanation: `Theo quy ước viết kí hiệu hai tam giác bằng nhau trong SGK Toán 7 (các đỉnh tương ứng viết theo cùng thứ tự): &Delta;<em>MNP</em> = &Delta;<em>ABC</em> thì <em>MN</em> = <em>AB</em>, <em>MP</em> = <em>AC</em>, <em>NP</em> = <em>BC</em> và ${hat("M")} = ${hat("A")}. Do đó khẳng định <em>AC</em> = <em>NP</em> là sai.`
+      },
+      {
+        id: "D2_Q6",
+        exam: 2,
+        num: 6,
+        question: `Cho &Delta;<em>ABC</em> có ${hat("A")} = 75°, ${hat("B")} = 84°. Tính số đo góc ${hat("C")}:`,
+        options: [
+          "105°",
+          "96°",
+          "159°",
+          "21°"
+        ],
+        correctIndex: 3,
+        explanation: `Áp dụng định lí tổng ba góc của một tam giác bằng 180° (SGK Toán 7): ${hat("C")} = 180° − (${hat("A")} + ${hat("B")}) = 180° − (75° + 84°) = 180° − 159° = 21°.`
+      },
+      {
+        id: "D2_Q7",
+        exam: 2,
+        num: 7,
+        question: "Chọn khẳng định <strong>đúng</strong> trong các khẳng định sau:",
+        options: [
+          "Hai góc đối đỉnh thì bằng nhau.",
+          "Hai góc bằng nhau thì đối đỉnh.",
+          "Hai đường thẳng cắt nhau thì vuông góc.",
+          "Hai đường thẳng song song thì có vô số điểm chung."
+        ],
+        correctIndex: 0,
+        explanation: "Theo tính chất hai góc đối đỉnh trong SGK Toán 7: <strong>\"Hai góc đối đỉnh thì bằng nhau\"</strong> là khẳng định đúng. Hai góc bằng nhau chưa chắc đối đỉnh; hai đường thẳng cắt nhau không nhất thiết vuông góc; hai đường thẳng song song thì không có điểm chung."
+      },
+      {
+        id: "D2_Q8",
+        exam: 2,
+        num: 8,
+        question: `Cho &Delta;<em>MNP</em> có ${hat("M")} = 90°, <em>NP</em> = 5 cm, ${hat("P")} = 20° và &Delta;<em>HIK</em> có ${hat("I")} = 90°, <em>HK</em> = 5 cm, ${hat("H")} = 20°. Khi đó ta có:`,
+        options: [
+          "&Delta;<em>MNP</em> = &Delta;<em>HIK</em>",
+          "&Delta;<em>NMP</em> = &Delta;<em>KIH</em>",
+          "&Delta;<em>PMN</em> = &Delta;<em>HKI</em>",
+          "Cả A, B, C đều sai"
+        ],
+        correctIndex: 2,
+        fixedOrder: true,
+        explanation: `Xét &Delta;<em>MNP</em> vuông tại <em>M</em> và &Delta;<em>IKH</em> vuông tại <em>I</em>, có cạnh huyền <em>NP</em> = <em>HK</em> = 5 cm và góc nhọn ${hat("P")} = ${hat("H")} = 20°. Theo trường hợp bằng nhau cạnh huyền – góc nhọn (SGK Toán 7), ta có &Delta;<em>MNP</em> = &Delta;<em>IKH</em>. Viết lại đúng thứ tự đỉnh tương ứng (<em>P</em> &harr; <em>H</em>, <em>M</em> &harr; <em>I</em>, <em>N</em> &harr; <em>K</em>) ta được <strong>&Delta;<em>PMN</em> = &Delta;<em>HKI</em></strong>.`
+      },
+
+      // ==================== ĐỀ 3 ====================
+      {
+        id: "D3_Q1",
+        exam: 3,
+        num: 1,
+        question: "Câu nào <strong>đúng</strong> trong các câu sau?",
+        options: [
+          "Số hữu tỉ âm nhỏ hơn số tự nhiên.",
+          "Số 0 là số hữu tỉ dương.",
+          "Số nguyên âm không phải là số hữu tỉ âm.",
+          "Tập hợp ℚ gồm các số hữu tỉ âm và các số hữu tỉ dương."
+        ],
+        correctIndex: 0,
+        explanation: "Theo SGK Toán 7 (<em>Bài: Tập hợp các số hữu tỉ</em>), mọi số hữu tỉ âm đều nhỏ hơn 0, trong khi mọi số tự nhiên đều lớn hơn hoặc bằng 0, nên số hữu tỉ âm luôn nhỏ hơn số tự nhiên. Số 0 không là số hữu tỉ dương cũng không là số hữu tỉ âm."
+      },
+      {
+        id: "D3_Q2",
+        exam: 3,
+        num: 2,
+        question: "Số nào dưới đây là số hữu tỉ dương?",
+        options: [
+          `−${frac(2, 3)}`,
+          `${sqrt("2")}`,
+          `${frac(7, "−5")}`,
+          `${frac("−5", "−2")}`
+        ],
+        correctIndex: 3,
+        explanation: `Ta có ${frac("−5", "−2")} = ${frac(5, 2)} &gt; 0 là số hữu tỉ dương. Các số −${frac(2, 3)} &lt; 0 và ${frac(7, "−5")} = −${frac(7, 5)} &lt; 0 là số hữu tỉ âm; còn ${sqrt("2")} là số vô tỉ.`
+      },
+      {
+        id: "D3_Q3",
+        exam: 3,
+        num: 3,
+        question: "Phân số viết được dưới dạng số thập phân vô hạn tuần hoàn là:",
+        options: [
+          `${frac(3, 8)}`,
+          `${frac(1, 2)}`,
+          `−${frac(7, 5)}`,
+          `${frac(10, 3)}`
+        ],
+        correctIndex: 3,
+        explanation: `Theo SGK Toán 7 (<em>Bài: Số thập phân vô hạn tuần hoàn</em>), phân số tối giản với mẫu dương có mẫu chứa ước nguyên tố khác 2 và 5 thì viết được dưới dạng số thập phân vô hạn tuần hoàn. Phân số ${frac(10, 3)} tối giản có mẫu bằng 3 nên ${frac(10, 3)} = 3,(3). (Các phân số còn lại viết được thành 0,375; 0,5; −1,4).`
+      },
+      {
+        id: "D3_Q4",
+        exam: 3,
+        num: 4,
+        question: `Nếu ${sqrt("x")} = 2 thì <em>x</em> bằng:`,
+        options: [
+          "−2",
+          "−4",
+          "4",
+          "2"
+        ],
+        correctIndex: 2,
+        explanation: `Theo định nghĩa căn bậc hai số học trong SGK Toán 7: Với <em>x</em> &ge; 0, ${sqrt("x")} = 2 &hArr; <em>x</em> = 2<sup>2</sup> = 4.`
+      },
+      {
+        id: "D3_Q5",
+        exam: 3,
+        num: 5,
+        question: "Khẳng định nào dưới đây <strong>đúng</strong>?",
+        options: [
+          `−${frac(5, 7)} = −${frac(7, 5)}`,
+          `−${frac(5, 7)} &lt; −${frac(6, 7)}`,
+          `−${frac(5, 7)} &gt; −${frac(6, 7)}`,
+          `−${frac(5, 7)} &gt; ${frac(6, 7)}`
+        ],
+        correctIndex: 2,
+        explanation: `So sánh hai phân số cùng mẫu dương 7 &gt; 0: vì −5 &gt; −6 nên −${frac(5, 7)} &gt; −${frac(6, 7)}.`
+      },
+      {
+        id: "D3_Q6",
+        exam: 3,
+        num: 6,
+        question: "Tính đến tháng 9/2022 thì dân số Thành phố Đà Nẵng đạt khoảng 1 188 374 người (nguồn: website World Population Review). Hãy làm tròn con số này đến hàng nghìn.",
+        options: [
+          "1 188 000",
+          "1 189 000",
+          "1 180 000",
+          "1 188 400"
+        ],
+        correctIndex: 0,
+        explanation: "Theo quy tắc làm tròn số nguyên trong SGK Toán 7: Chữ số hàng nghìn của 1 188 374 là 8; chữ số hàng trăm ngay bên phải là 3 &lt; 5 nên ta giữ nguyên chữ số hàng nghìn là 8 và thay các chữ số hàng trăm, chục, đơn vị bằng chữ số 0, được <strong>1 188 000</strong>."
+      },
+      {
+        id: "D3_Q7",
+        exam: 3,
+        num: 7,
+        question: "Tính số đo góc <em>CMB</em> trong hình vẽ dưới đây.",
+        svg: SVG_DE3_C7,
+        options: [
+          "80°",
+          "160°",
+          "40°",
+          "140°"
+        ],
+        correctIndex: 2,
+        explanation: "Quan sát hình vẽ, hai đường thẳng <em>AB</em> và <em>CD</em> cắt nhau tại <em>M</em> nên góc <em>CMB</em> và góc <em>AMD</em> là hai góc đối đỉnh. Theo tính chất hai góc đối đỉnh (SGK Toán 7), hai góc đối đỉnh thì bằng nhau nên góc <em>CMB</em> = góc <em>AMD</em> = 40°."
+      },
+      {
+        id: "D3_Q8",
+        exam: 3,
+        num: 8,
+        question: "Góc <em>xOt</em> và <em>tOy</em> là hai góc kề bù. Hỏi góc <em>xOy</em> là góc gì?",
+        options: [
+          "Góc bẹt",
+          "Góc tù",
+          "Góc vuông",
+          "Góc nhọn"
+        ],
+        correctIndex: 0,
+        explanation: "Theo định nghĩa trong SGK Toán 7 (<em>Bài: Các góc ở vị trí đặc biệt</em>), hai góc kề bù có tổng số đo bằng 180° và hai cạnh ngoài là hai tia đối nhau <em>Ox, Oy</em>. Do đó góc <em>xOy</em> có số đo bằng 180°, là <strong>góc bẹt</strong>."
+      },
+
+      // ==================== ĐỀ 4 ====================
+      {
+        id: "D4_Q1",
+        exam: 4,
+        num: 1,
+        question: `Trong các số hữu tỉ sau, số nào biểu diễn số hữu tỉ ${frac(7, 3)}:`,
+        options: [
+          `−${frac(21, 9)}`,
+          `−${frac(14, 6)}`,
+          `${frac(21, 9)}`,
+          `−${frac(20, 15)}`
+        ],
+        correctIndex: 2,
+        explanation: `Theo SGK Toán 7 (<em>Bài: Tập hợp các số hữu tỉ</em>), nhân cả tử và mẫu của ${frac(7, 3)} với 3 ta được phân số bằng nó là ${frac(21, 9)}.`
+      },
+      {
+        id: "D4_Q2",
+        exam: 4,
+        num: 2,
+        question: `Sắp xếp các số: 0; −2,5; ${frac(3, 2)} theo thứ tự tăng dần là:`,
+        options: [
+          `${frac(3, 2)}; 0; −2,5`,
+          `−2,5; ${frac(3, 2)}; 0`,
+          `−2,5; 0; ${frac(3, 2)}`,
+          `0; −2,5; ${frac(3, 2)}`
+        ],
+        correctIndex: 2,
+        explanation: `Số hữu tỉ âm nhỏ hơn 0, số 0 nhỏ hơn số hữu tỉ dương. Vì −2,5 &lt; 0 &lt; ${frac(3, 2)} (= 1,5) nên thứ tự tăng dần (từ bé đến lớn) là: <strong>−2,5; 0; ${frac(3, 2)}</strong>.`
+      },
+      {
+        id: "D4_Q3",
+        exam: 4,
+        num: 3,
+        question: `Kết quả của phép tính (${frac(3, 2)})<sup>2</sup> · (${frac(3, 2)})<sup>3</sup> bằng:`,
+        options: [
+          `(${frac(3, 2)})<sup>2</sup>`,
+          `(${frac(3, 2)})<sup>3</sup>`,
+          `(${frac(3, 2)})<sup>5</sup>`,
+          `(${frac(3, 2)})<sup>6</sup>`
+        ],
+        correctIndex: 2,
+        explanation: `Theo quy tắc nhân hai lũy thừa cùng cơ số <em>x</em><sup><em>m</em></sup> · <em>x</em><sup><em>n</em></sup> = <em>x</em><sup><em>m+n</em></sup> (SGK Toán 7): (${frac(3, 2)})<sup>2</sup> · (${frac(3, 2)})<sup>3</sup> = (${frac(3, 2)})<sup>2+3</sup> = (${frac(3, 2)})<sup>5</sup>.`
+      },
+      {
+        id: "D4_Q4",
+        exam: 4,
+        num: 4,
+        question: `Giá trị của biểu thức −${frac(17, 15)} : 3${frac(2, 5)} là:`,
+        options: [
+          "−3",
+          `−${frac(1, 3)}`,
+          `${frac(1, 3)}`,
+          `−${frac(3, 4)}`
+        ],
+        correctIndex: 1,
+        explanation: `Đổi hỗn số 3${frac(2, 5)} = ${frac(17, 5)}. Thực hiện phép chia hai số hữu tỉ: −${frac(17, 15)} : ${frac(17, 5)} = −${frac(17, 15)} · ${frac(5, 17)} = −${frac(5, 15)} = −${frac(1, 3)}.`
+      },
+      {
+        id: "D4_Q5",
+        exam: 4,
+        num: 5,
+        question: `Phép tính ${frac(3, 12)} + ${frac("−3", 12)} có kết quả là:`,
+        options: [
+          "0",
+          `${frac(5, 12)}`,
+          `−${frac(1, 12)}`,
+          `${frac(1, 12)}`
+        ],
+        correctIndex: 0,
+        explanation: `Hai số ${frac(3, 12)} và ${frac("−3", 12)} là hai số đối nhau nên có tổng bằng <strong>0</strong>.`
+      },
+      {
+        id: "D4_Q6",
+        exam: 4,
+        num: 6,
+        question: `Giá trị của biểu thức (−2)<sup>2</sup> + ${sqrt("36")} − ${sqrt("9")} + |−5| là:`,
+        options: [
+          "−12",
+          "12",
+          "0",
+          "−6"
+        ],
+        correctIndex: 1,
+        explanation: `Tính từng hạng tử theo SGK Toán 7: (−2)<sup>2</sup> = 4; ${sqrt("36")} = 6; ${sqrt("9")} = 3; |−5| = 5. Thay vào biểu thức ta được: 4 + 6 − 3 + 5 = <strong>12</strong>.`
+      },
+      {
+        id: "D4_Q7",
+        exam: 4,
+        num: 7,
+        question: "Cho tam giác <em>MHK</em> vuông tại <em>H</em>. Ta có:",
+        options: [
+          `${hat("M")} + ${hat("K")} &gt; 90°`,
+          `${hat("M")} + ${hat("K")} = 90°`,
+          `${hat("M")} + ${hat("K")} &lt; 90°`,
+          `${hat("M")} + ${hat("K")} = 180°`
+        ],
+        correctIndex: 1,
+        explanation: `Theo hệ quả định lí tổng ba góc của tam giác trong SGK Toán 7: Trong một tam giác vuông, hai góc nhọn phụ nhau (tổng bằng 90°). Vì &Delta;<em>MHK</em> vuông tại <em>H</em> nên ${hat("M")} + ${hat("K")} = 90°.`
+      },
+      {
+        id: "D4_Q8",
+        exam: 4,
+        num: 8,
+        question: "Cho Hình 1. Khẳng định nào <strong>đúng</strong>:",
+        svg: SVG_DE4_C8,
+        options: [
+          "<em>a</em> // <em>c</em>",
+          "<em>a</em> // <em>b</em> // <em>c</em>",
+          "<em>b</em> // <em>c</em>",
+          "<em>a</em> // <em>b</em>"
+        ],
+        correctIndex: 3,
+        explanation: "Trên Hình 1, đường thẳng <em>c</em> cắt hai đường thẳng <em>a</em> và <em>b</em> tạo thành một cặp góc so le trong bằng nhau (cùng bằng 45°). Theo dấu hiệu nhận biết hai đường thẳng song song (SGK Toán 7), ta suy ra <strong><em>a</em> // <em>b</em></strong>."
+      },
+
+      // ==================== ĐỀ 5 ====================
+      {
+        id: "D5_Q1",
+        exam: 5,
+        num: 1,
+        question: `Số −${frac(3, 7)} là:`,
+        options: [
+          "Số tự nhiên",
+          "Số nguyên",
+          "Số hữu tỉ",
+          "Số hữu tỉ dương"
+        ],
+        correctIndex: 2,
+        explanation: `Theo định nghĩa số hữu tỉ trong SGK Toán 7: Số hữu tỉ là số viết được dưới dạng phân số ${frac("a", "b")} với <em>a, b</em> &isin; ℤ, <em>b</em> &ne; 0. Số −${frac(3, 7)} thỏa mãn định nghĩa này (và nhỏ hơn 0 nên là số hữu tỉ âm).`
+      },
+      {
+        id: "D5_Q2",
+        exam: 5,
+        num: 2,
+        question: `Trong các phân số ${frac(3, 50)}; ${frac(23, 46)}; ${frac(12, 39)}; ${frac(25, 100)}, phân số viết được dưới dạng số thập phân vô hạn tuần hoàn là:`,
+        options: [
+          `${frac(3, 50)}`,
+          `${frac(23, 46)}`,
+          `${frac(12, 39)}`,
+          `${frac(25, 100)}`
+        ],
+        correctIndex: 2,
+        explanation: `Theo lưu ý trong SGV Toán 7, cần rút gọn phân số về tối giản trước khi xét mẫu số: ${frac(3, 50)} = 0,06; ${frac(23, 46)} = ${frac(1, 2)} = 0,5; ${frac(25, 100)} = ${frac(1, 4)} = 0,25; còn ${frac(12, 39)} = ${frac(4, 13)} có mẫu là 13 (có ước nguyên tố khác 2 và 5) nên viết được dưới dạng số thập phân vô hạn tuần hoàn 0,(307692).`
+      },
+      {
+        id: "D5_Q3",
+        exam: 5,
+        num: 3,
+        question: "Số nào sau đây là số vô tỉ?",
+        options: [
+          `${sqrt("8")}`,
+          `${sqrt("9")}`,
+          "2,1",
+          "1,(3)"
+        ],
+        correctIndex: 0,
+        explanation: `Ta có ${sqrt("9")} = 3; 2,1 = ${frac(21, 10)}; 1,(3) = ${frac(4, 3)} đều là số hữu tỉ. Số 8 không là số chính phương nên ${sqrt("8")} = 2,82842712... là số vô tỉ.`
+      },
+      {
+        id: "D5_Q4",
+        exam: 5,
+        num: 4,
+        question: "Kết quả làm tròn số 12,3427 với độ chính xác 0,05 là:",
+        options: [
+          "12,343",
+          "12,34",
+          "12,3",
+          "12,342"
+        ],
+        correctIndex: 2,
+        explanation: "Độ chính xác <em>d</em> = 0,05 có chữ số khác 0 đầu tiên ở hàng phần trăm nên ta làm tròn số 12,3427 đến hàng liền trước là hàng phần mười. Chữ số hàng phần mười là 3, chữ số ngay bên phải là 4 &lt; 5 nên giữ nguyên, được <strong>12,3</strong>."
+      },
+      {
+        id: "D5_Q5",
+        exam: 5,
+        num: 5,
+        question: `Cho ${hat("xOy")} = 70°, tia <em>Ot</em> là tia phân giác của ${hat("xOy")}, số đo ${hat("xOt")} bằng:`,
+        options: [
+          "35°",
+          "30°",
+          "40°",
+          "140°"
+        ],
+        correctIndex: 0,
+        explanation: `Theo tính chất tia phân giác của một góc (SGK Toán 7): Tia phân giác chia góc thành hai góc bằng nhau, mỗi góc bằng một nửa góc ban đầu. Vì <em>Ot</em> là tia phân giác của ${hat("xOy")} nên ${hat("xOt")} = ${frac(hat("xOy"), 2)} = ${frac("70°", 2)} = 35°.`
+      },
+      {
+        id: "D5_Q6",
+        exam: 5,
+        num: 6,
+        question: "Cho ba đường thẳng phân biệt <em>m, n, p</em>. Biết <em>m</em> &perp; <em>p</em> và <em>n</em> &perp; <em>p</em>, khi đó:",
+        options: [
+          "<em>m</em> &perp; <em>n</em>",
+          "<em>m</em> cắt <em>n</em>",
+          "<em>m</em> // <em>n</em>",
+          "<em>p</em> // <em>n</em>"
+        ],
+        correctIndex: 2,
+        explanation: "Theo tính chất từ vuông góc đến song song (SGK Toán 7): Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì chúng song song với nhau. Vì <em>m, n</em> phân biệt và <em>m</em> &perp; <em>p</em>, <em>n</em> &perp; <em>p</em> nên <strong><em>m</em> // <em>n</em></strong>."
+      },
+      {
+        id: "D5_Q7",
+        exam: 5,
+        num: 7,
+        question: "Cho &Delta;<em>ABC</em> và &Delta;<em>DEF</em> có <em>AB</em> = <em>DE</em>, <em>AC</em> = <em>DF</em>. Cần thêm điều kiện gì để &Delta;<em>ABC</em> = &Delta;<em>DEF</em> theo trường hợp cạnh-cạnh-cạnh?",
+        options: [
+          "<em>AC</em> = <em>EF</em>",
+          "<em>AB</em> = <em>BC</em>",
+          `${hat("A")} = ${hat("D")}`,
+          "<em>BC</em> = <em>EF</em>"
+        ],
+        correctIndex: 3,
+        explanation: "Theo trường hợp bằng nhau thứ nhất của tam giác (cạnh – cạnh – cạnh) trong SGK Toán 7: Hai tam giác &Delta;<em>ABC</em> và &Delta;<em>DEF</em> đã có <em>AB</em> = <em>DE</em> và <em>AC</em> = <em>DF</em> nên cần thêm điều kiện cặp cạnh thứ ba tương ứng bằng nhau là <strong><em>BC</em> = <em>EF</em></strong>."
+      },
+      {
+        id: "D5_Q8",
+        exam: 5,
+        num: 8,
+        question: "Một tam giác cân có số đo góc ở đáy bằng 50°, số đo góc ở đỉnh là:",
+        options: [
+          "80°",
+          "50°",
+          "90°",
+          "100°"
+        ],
+        correctIndex: 0,
+        explanation: "Trong tam giác cân, hai góc ở đáy bằng nhau nên cả hai góc ở đáy đều bằng 50°. Áp dụng định lí tổng ba góc của tam giác bằng 180°, số đo góc ở đỉnh bằng: 180° − (50° + 50°) = 180° − 100° = <strong>80°</strong>."
+      }
+    ];
+
+    const STORAGE_KEY = "toan7_hk1_quiz_state_v1";
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // Application State
+    let state = {
+      selectedExam: "all", // "all" | "1" | "2" | "3" | "4" | "5"
+      isShuffled: false,
+      questionOrder: [], // array of question IDs
+      optionOrders: {},  // { [questionId]: [0, 1, 2, 3] }
+      answers: {},       // { [questionId]: originalOptionIndex }
+      submitted: false
+    };
+
+    // DOM Elements
+    const questionListEl = document.getElementById("questionList");
+    const examTabsEl = document.getElementById("examTabs");
+    const btnResetShuffle = document.getElementById("btnResetShuffle");
+    const btnRetryBottom = document.getElementById("btnRetryBottom");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const progressTextEl = document.getElementById("progressText");
+    const progressBarEl = document.getElementById("progressBar");
+    const unansweredBannerEl = document.getElementById("unansweredBanner");
+    const unansweredTextEl = document.getElementById("unansweredText");
+    const btnScrollUnanswered = document.getElementById("btnScrollUnanswered");
+    const btnForceSubmit = document.getElementById("btnForceSubmit");
+    const resultCardEl = document.getElementById("resultCard");
+    const scoreValueEl = document.getElementById("scoreValue");
+    const resultMessageEl = document.getElementById("resultMessage");
+    const statCorrectEl = document.getElementById("statCorrect");
+    const statWrongEl = document.getElementById("statWrong");
+    const statUnansweredEl = document.getElementById("statUnanswered");
+
+    // Utility: Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Build default or shuffled order for active questions
+    function buildOrder(examFilter, shouldShuffle) {
+      const filtered = examFilter === "all"
+        ? QUESTIONS_BANK
+        : QUESTIONS_BANK.filter(q => String(q.exam) === String(examFilter));
+
+      const ids = filtered.map(q => q.id);
+      const qOrder = shouldShuffle ? shuffleArray(ids) : ids;
+
+      const optOrders = {};
+      filtered.forEach(q => {
+        if (shouldShuffle && !q.fixedOrder) {
+          optOrders[q.id] = shuffleArray([0, 1, 2, 3]);
+        } else {
+          optOrders[q.id] = [0, 1, 2, 3];
+        }
+      });
+
+      return { qOrder, optOrders };
+    }
+
+    // Save & Load State from localStorage
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota or private mode errors
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.questionOrder) && parsed.questionOrder.length > 0) {
+          state = {
+            selectedExam: parsed.selectedExam || "all",
+            isShuffled: Boolean(parsed.isShuffled),
+            questionOrder: parsed.questionOrder,
+            optionOrders: parsed.optionOrders || {},
+            answers: parsed.answers || {},
+            submitted: Boolean(parsed.submitted)
+          };
+          return true;
+        }
+      } catch (e) {
+        return false;
+      }
+      return false;
+    }
+
+    // Get active question objects in current display order
+    function getActiveQuestions() {
+      const map = new Map(QUESTIONS_BANK.map(q => [q.id, q]));
+      return state.questionOrder.map(id => map.get(id)).filter(Boolean);
+    }
+
+    // Update Progress Bar & Counter
+    function updateProgress() {
+      const activeQs = getActiveQuestions();
+      const total = activeQs.length;
+      const answeredCount = activeQs.filter(q => state.answers[q.id] !== undefined).length;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      progressTextEl.innerHTML = `Đã làm: <strong>${answeredCount} / ${total}</strong> câu`;
+      progressBarEl.style.width = `${pct}%`;
+    }
+
+    // Render Questions
+    function renderQuiz() {
+      const activeQs = getActiveQuestions();
+      questionListEl.innerHTML = "";
+
+      activeQs.forEach((q, idx) => {
+        const displayIndex = idx + 1;
+        const optOrder = state.optionOrders[q.id] || [0, 1, 2, 3];
+        const userChoiceOrig = state.answers[q.id]; // original index 0..3 or undefined
+        const isAnswered = userChoiceOrig !== undefined;
+        const isCorrect = isAnswered && userChoiceOrig === q.correctIndex;
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = `card_${q.id}`;
+
+        if (state.submitted) {
+          card.classList.add(isCorrect ? "is-correct" : "is-wrong");
+        }
+
+        // Status tag when submitted
+        let statusTagHtml = "";
+        if (state.submitted) {
+          if (isCorrect) {
+            statusTagHtml = `<span class="q-status-tag ok">✓ Chính xác</span>`;
+          } else if (isAnswered) {
+            statusTagHtml = `<span class="q-status-tag err">✗ Chưa đúng</span>`;
+          } else {
+            statusTagHtml = `<span class="q-status-tag err">○ Bỏ trống</span>`;
+          }
+        }
+
+        // Options HTML
+        let optionsHtml = `<div class="options-grid">`;
+        let correctDisplayLetter = "";
+        let correctDisplayContent = q.options[q.correctIndex];
+
+        optOrder.forEach((origIdx, dispPos) => {
+          const letter = LETTERS[dispPos];
+          if (origIdx === q.correctIndex) {
+            correctDisplayLetter = letter;
+          }
+
+          let optClass = "option-item";
+          let markHtml = "";
+
+          if (!state.submitted) {
+            if (userChoiceOrig === origIdx) {
+              optClass += " selected";
+            }
+          } else {
+            optClass += " locked";
+            if (origIdx === q.correctIndex) {
+              optClass += " opt-correct";
+              markHtml = `<span class="opt-mark" aria-label="Đáp án đúng">✓</span>`;
+            } else if (userChoiceOrig === origIdx) {
+              optClass += " opt-wrong";
+              markHtml = `<span class="opt-mark" aria-label="Đáp án chọn sai">✗</span>`;
+            }
+          }
+
+          optionsHtml += `
+            <button type="button"
+                    class="${optClass}"
+                    data-qid="${q.id}"
+                    data-orig="${origIdx}"
+                    ${state.submitted ? "disabled" : ""}>
+              <span class="opt-letter">${letter}</span>
+              <span class="opt-content">${q.options[origIdx]}</span>
+              ${markHtml}
+            </button>
+          `;
+        });
+        optionsHtml += `</div>`;
+
+        // Explanation box (shown when submitted AND answer is wrong or unanswered)
+        let explanationHtml = "";
+        if (state.submitted && !isCorrect) {
+          explanationHtml = `
+            <div class="explanation-box">
+              <div class="correct-answer-line">
+                ✓ Đáp án đúng là: ${correctDisplayLetter}. ${correctDisplayContent}
+              </div>
+              <div class="exp-title">📘 Giải thích chi tiết (theo SGK &amp; SGV Toán 7):</div>
+              <div>${q.explanation}</div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-header">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="q-badge">Câu ${displayIndex}</span>
+              <span class="q-source">Đề ${q.exam} – Câu ${q.num}</span>
+            </div>
+            ${statusTagHtml}
+          </div>
+          <div class="q-text">${q.question}</div>
+          ${q.svg ? q.svg : ""}
+          ${optionsHtml}
+          ${explanationHtml}
+        `;
+
+        questionListEl.appendChild(card);
+      });
+
+      // Sync active tab UI
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.exam === String(state.selectedExam));
+      });
+
+      // Sync submit / result UI
+      if (state.submitted) {
+        showResultSummary();
+        btnSubmit.style.display = "none";
+        btnRetryBottom.style.display = "inline-block";
+      } else {
+        resultCardEl.classList.remove("show");
+        btnSubmit.style.display = "inline-block";
+        btnRetryBottom.style.display = "none";
+      }
+
+      updateProgress();
+    }
+
+    // Calculate & Render Result Summary
+    function showResultSummary() {
+      const activeQs = getActiveQuestions();
+      const total = activeQs.length;
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      activeQs.forEach(q => {
+        const ans = state.answers[q.id];
+        if (ans === undefined) {
+          unanswered++;
+        } else if (ans === q.correctIndex) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const score10 = total > 0 ? ((correct / total) * 10).toFixed(2).replace(/\.00$/, "") : "0";
+      scoreValueEl.textContent = score10;
+      statCorrectEl.textContent = correct;
+      statWrongEl.textContent = wrong;
+      statUnansweredEl.textContent = unanswered;
+
+      const numericScore = parseFloat(score10);
+      if (numericScore >= 9) {
+        resultMessageEl.textContent = "Xuất sắc! Bạn nắm rất vững kiến thức Toán 7 Học kì I.";
+      } else if (numericScore >= 7) {
+        resultMessageEl.textContent = "Khá tốt! Hãy xem lại giải thích các câu sai để đạt điểm tối đa nhé.";
+      } else if (numericScore >= 5) {
+        resultMessageEl.textContent = "Đạt yêu cầu! Bạn nên ôn kỹ phần giải thích bên dưới và làm lại đề.";
+      } else {
+        resultMessageEl.textContent = "Cần cố gắng thêm! Hãy đọc kỹ giải thích chuẩn SGK và thử làm lại nhé.";
+      }
+
+      resultCardEl.classList.add("show");
+    }
+
+    // Handle Option Selection (Event Delegation)
+    questionListEl.addEventListener("click", (e) => {
+      if (state.submitted) return;
+      const btn = e.target.closest(".option-item");
+      if (!btn) return;
+
+      const qid = btn.dataset.qid;
+      const origIdx = Number(btn.dataset.orig);
+
+      state.answers[qid] = origIdx;
+      saveState();
+
+      // Update UI cleanly without full re-render flicker
+      const card = document.getElementById(`card_${qid}`);
+      if (card) {
+        card.querySelectorAll(".option-item").forEach(el => {
+          el.classList.toggle("selected", Number(el.dataset.orig) === origIdx);
+        });
+      }
+      unansweredBannerEl.classList.remove("show");
+      updateProgress();
+    });
+
+    // Switch Exam Tab
+    examTabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+
+      const examVal = btn.dataset.exam;
+      if (examVal === String(state.selectedExam)) return;
+
+      const { qOrder, optOrders } = buildOrder(examVal, false);
+      state = {
+        selectedExam: examVal,
+        isShuffled: false,
+        questionOrder: qOrder,
+        optionOrders: optOrders,
+        answers: {},
+        submitted: false
+      };
+      unansweredBannerEl.classList.remove("show");
+      saveState();
+      renderQuiz();
+    });
+
+    // Reset & Shuffle Questions + Options
+    function resetAndShuffle() {
+      const { qOrder, optOrders } = buildOrder(state.selectedExam, true);
+      state = {
+        selectedExam: state.selectedExam,
+        isShuffled: true,
+        questionOrder: qOrder,
+        optionOrders: optOrders,
+        answers: {},
+        submitted: false
+      };
+      unansweredBannerEl.classList.remove("show");
+      saveState();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    btnResetShuffle.addEventListener("click", resetAndShuffle);
+    btnRetryBottom.addEventListener("click", resetAndShuffle);
+
+    // Finalize Submission
+    function finalizeSubmission() {
+      state.submitted = true;
+      unansweredBannerEl.classList.remove("show");
+      saveState();
+      renderQuiz();
+      resultCardEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Submit Button Click
+    btnSubmit.addEventListener("click", () => {
+      const activeQs = getActiveQuestions();
+      const firstUnanswered = activeQs.find(q => state.answers[q.id] === undefined);
+
+      if (firstUnanswered) {
+        const missingCount = activeQs.filter(q => state.answers[q.id] === undefined).length;
+        unansweredTextEl.innerHTML = `Bạn còn <strong>${missingCount} câu</strong> chưa chọn đáp án. Bạn muốn kiểm tra lại hay vẫn nộp bài?`;
+        unansweredBannerEl.classList.add("show");
+        unansweredBannerEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        finalizeSubmission();
+      }
+    });
+
+    // Scroll to first unanswered question
+    btnScrollUnanswered.addEventListener("click", () => {
+      const activeQs = getActiveQuestions();
+      const firstUnanswered = activeQs.find(q => state.answers[q.id] === undefined);
+      if (firstUnanswered) {
+        const card = document.getElementById(`card_${firstUnanswered.id}`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.style.borderColor = "#f59e0b";
+          setTimeout(() => {
+            if (!state.submitted) card.style.borderColor = "#e2e8f0";
+          }, 1600);
+        }
+      }
+    });
+
+    // Force submit even with unanswered questions
+    btnForceSubmit.addEventListener("click", finalizeSubmission);
+
+    // Initialize App
+    (function init() {
+      const restored = loadState();
+      if (!restored) {
+        const { qOrder, optOrders } = buildOrder("all", false);
+        state.questionOrder = qOrder;
+        state.optionOrders = optOrders;
+        saveState();
+      }
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
