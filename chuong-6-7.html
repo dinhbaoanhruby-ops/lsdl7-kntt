@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Lịch sử 7 – Chương 6 &amp; Chương 7 (KNTT)</title>
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --card: #ffffff;
+      --ink: #2b2118;
+      --muted: #6b5b4d;
+      --brand: #5a3825;
+      --brand-2: #7d4e32;
+      --accent: #b86b28;
+      --soft: #efe6da;
+      --border: #dfd2c3;
+      --ok-bg: #e7f6ec;
+      --ok-bd: #2e8540;
+      --ok-tx: #1b5e20;
+      --bad-bg: #fdecea;
+      --bad-bd: #c62828;
+      --bad-tx: #8e0000;
+      --warn-bg: #fff8e1;
+      --warn-bd: #ef9a00;
+      --cite-bg: #f3e8ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--brand);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .topbar-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .topbar-sub {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--soft); }
+
+    .btn-primary {
+      background: var(--brand-2);
+      color: #fff;
+      border-color: var(--brand-2);
+    }
+
+    .btn-primary:hover { background: var(--brand); }
+
+    .btn-warn {
+      background: #fff;
+      color: var(--bad-tx);
+      border-color: #e5a9a9;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      color: var(--brand);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .step-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .step-box strong {
+      display: block;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .lesson-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .lesson-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--soft);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand);
+      margin: 0;
+    }
+
+    .badge {
+      background: var(--soft);
+      color: var(--brand);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--brand-2);
+      background: #fff;
+      color: var(--brand-2);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--brand-2);
+      color: #fff;
+    }
+
+    .panel {
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .info-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .info-box h4 {
+      margin: 0 0 6px;
+      color: var(--brand);
+      font-size: 14px;
+    }
+
+    .info-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    .source-card {
+      background: #fff;
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .source-card h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--brand);
+    }
+
+    .source-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .source-text p {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+    }
+
+    .source-text p.highlight-evidence {
+      background: var(--cite-bg);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .q-card.unanswered {
+      border-color: var(--warn-bd);
+      background: #fffdf5;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tag-lvl {
+      background: var(--soft);
+      color: var(--brand);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .tag-cap {
+      background: #eef4ff;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .opt-item:hover { background: var(--bg); }
+
+    .opt-item input { margin-top: 3px; }
+
+    .opt-item.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-bd);
+      color: var(--ok-tx);
+      font-weight: 600;
+    }
+
+    .opt-item.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-bd);
+      color: var(--bad-tx);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-bg); border: 1px solid var(--ok-bd); color: var(--ok-tx); }
+    .feedback.bad { background: var(--bad-bg); border: 1px solid var(--bad-bd); color: var(--bad-tx); }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-bd);
+      color: #7c4a00;
+    }
+
+    .result-box {
+      background: #fff;
+      border: 2px solid var(--brand-2);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .score-big {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="topbar-title">Ôn tập Lịch sử 7 – Chương 6 &amp; Chương 7</div>
+      <div class="topbar-sub">Kết nối tri thức · Tự động lưu tiến độ trên máy · Đầy đủ Tư liệu &amp; Tuyến phụ</div>
+    </div>
+    <button class="btn" onclick="resetAllProgress()">Xóa toàn bộ lưu</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Hành trình ôn luyện: Khởi nghĩa Lam Sơn, Đại Việt thời Lê sơ &amp; Vùng đất phía Nam (Thế kỉ X – đầu thế kỉ XVI)</h1>
+      <div>Hệ thống tự động lưu bài làm dở trên trình duyệt. Câu hỏi và đáp án được đảo khi bắt đầu hoặc làm lại (giữ nguyên thứ tự các phương án tổng hợp).</div>
+      <div class="steps-grid">
+        <div class="step-box">
+          <strong>1. Ý chính &amp; Đố tranh</strong>
+          Nội dung cốt lõi, yêu cầu cần đạt, tư liệu – tuyến phụ, mốc thời gian và câu hỏi nhận diện tư liệu/hình ảnh.
+        </div>
+        <div class="step-box">
+          <strong>2. Đọc tư liệu &amp; Làm 5 đề</strong>
+          5 đề/bài theo mức độ Biết – Hiểu – Vận dụng – Vận dụng cao, rèn năng lực &amp; giải quyết vấn đề thực tiễn.
+        </div>
+        <div class="step-box">
+          <strong>3. Nộp bài chấm điểm (Thang 10)</strong>
+          Cảnh báo câu chưa làm, nút Làm lại ở trên, Nộp bài ở dưới, tô màu đúng/sai và đối chiếu căn cứ tư liệu.
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-tabs" id="lessonTabs"></div>
+    <div id="appContent"></div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "ls7_kntt_c6_c7_progress_v1";
+
+    // Các đáp án tổng hợp giữ cố định cuối danh sách khi đảo lựa chọn
+    const FIXED_END_PATTERNS = [
+      /^tất cả/i,
+      /^cả [a-d]/i,
+      /^cả hai/i,
+      /^mọi ý/i,
+      /^không có ý nào/i
+    ];
+
+    const DATA = {
+      lessons: [
+        {
+          id: "bai16",
+          chapter: "Chương 6",
+          name: "Bài 16: Khởi nghĩa Lam Sơn (1418 – 1427)",
+          pageRef: "SGK tr. 78–82 · SBT tr. 53–56",
+          corePoints: [
+            "Ách thống trị tàn bạo của nhà Minh (đặt quận Giao Chỉ, vơ vét thuế khóa, đồng hóa văn hóa) làm dấy lên nhiều cuộc khởi nghĩa (Trần Ngỗi, Trần Quý Khoáng) nhưng thất bại.",
+            "Hội thề Lũng Nhai (1416), đầu năm 1418 Lê Lợi xưng Bình Định Vương, dựng cờ khởi nghĩa ở Lam Sơn (Thanh Hóa).",
+            "Giai đoạn 1418–1423: nhiều lần rút lên núi Chí Linh, thiếu lương thực, Lê Lai hi sinh cứu chủ; chủ trương tạm hòa hoãn để củng cố lực lượng.",
+            "Giai đoạn 1424–1425: Nguyễn Chích hiến kế đánh chiếm Nghệ An, mở rộng giải phóng từ Thanh Hóa đến đèo Hải Vân, xoay chuyển cục diện.",
+            "Giai đoạn 1426–1427: tiến quân ra Bắc, thắng Tốt Động – Chúc Động (7/11/1426), phục kích Chi Lăng – Xương Giang (10/1427), Hội thề Đông Quan (10/12/1427), quân Minh rút về nước đầu năm 1428, Bình Ngô đại cáo tuyên bố hòa bình."
+          ],
+          yccd: [
+            "Trình bày được một số sự kiện tiêu biểu của khởi nghĩa Lam Sơn.",
+            "Giải thích được nguyên nhân chính dẫn đến thắng lợi và nêu được ý nghĩa lịch sử.",
+            "Đánh giá được vai trò của Lê Lợi, Nguyễn Trãi, Nguyễn Chích và các tướng lĩnh; vận dụng bài học chiến tranh nhân dân vào thực tiễn."
+          ],
+          sideLines: [
+            "Kết nối với địa lí (tr. 78): Lam Sơn nằm phía tây Thanh Hóa, tả ngạn sông Chu, địa thế hiểm trở, nối miền núi – miền biển, Nghệ An với Đông Quan.",
+            "Tư liệu 1 – Văn bia Vĩnh Lăng (tr. 79): Lê Lợi chí bền, chuyên tâm sách thao lược, dốc gia sản chiêu mộ hào kiệt.",
+            "Em có biết? (tr. 79–80): Lê Lai cứu chủ (1418/1419), giết voi/ngựa nuôi quân (1421); Nguyễn Chích (1382–1448) với kế 'tránh chỗ mạnh, đánh chỗ yếu'.",
+            "Tư liệu 2 – Khâm định Việt sử thông giám cương mục (tr. 80): đánh lấy Trà Long, bình định Nghệ An làm bàn đạp ra Đông Quan.",
+            "Kết nối với văn học (tr. 82): Bình Ngô đại cáo của Nguyễn Trãi – bản Tuyên ngôn Độc lập đầu thế kỉ XV."
+          ],
+          quizImage: {
+            title: "Đố tranh & Tư liệu tuyến phụ – Bài 16",
+            prompt: "Quan sát gợi ý hình ảnh & tư liệu: (1) Bia Vĩnh Lăng ở Lam Kinh do Nguyễn Trãi soạn; (2) Lược đồ ải Chi Lăng (Lạng Sơn) nối Cần Trạm – Phố Cát – Xương Giang (Bắc Ninh); (3) Chiếu thư & lời thề Đông Quan (10/12/1427). Điểm chung thể hiện tầm nhìn của Lê Lợi – Nguyễn Trãi là gì?",
+            options: [
+              "Kết hợp chặt chẽ giữa đấu tranh quân sự quyết liệt với mưu lược ngoại giao – nhân đạo để buộc giặc rút quân, giữ hòa bình bền vững",
+              "Chỉ dựa vào cầu viện từ các nước láng giềng phương Nam",
+              "Chấp nhận cắt đất biên giới phía Bắc để đổi lấy việc rút quân nhanh",
+              "Tất cả các phương án trên đều sai"
+            ],
+            answer: 0,
+            explain: "Thắng lợi quân sự ở Tốt Động – Chúc Động, Chi Lăng – Xương Giang kết hợp dụ hàng, Hội thề Đông Quan và Bình Ngô đại cáo thể hiện tư tưởng nhân đạo, mưu lược và khát vọng hòa bình độc lập."
+          },
+          sourcePassage: {
+            title: "Ngữ liệu tổng hợp: Từ núi rừng Lam Sơn đến Hội thề Đông Quan",
+            hint: "Đọc đoạn tư liệu dưới đây (tích hợp nội dung SGK tr. 78–82 & tuyến phụ) để làm các câu hỏi liên kết.",
+            paragraphs: [
+              "Năm 1407, nhà Minh đặt nước ta thành quận Giao Chỉ, thi hành chính sách bóc lột, đàn áp tàn bạo và cưỡng bức đồng hóa văn hóa.",
+              "Năm 1416, Lê Lợi cùng 18 hào kiệt lập Hội thề Lũng Nhai; đầu năm 1418 khởi nghĩa bùng nổ tại Lam Sơn. Giai đoạn 1418–1423 nghĩa quân gặp muôn vàn gian nan, ba lần rút lên núi Chí Linh, có lúc chỉ còn hơn 100 người, phải tạm hòa hoãn để bảo toàn lực lượng.",
+              "Cuối năm 1424, theo kế sách của Nguyễn Chích ('Nghệ An là nơi hiểm yếu, đất rộng, người đông...'), nghĩa quân đánh chiếm Nghệ An rồi giải phóng vùng đất rộng lớn từ Thanh Hóa đến đèo Hải Vân.",
+              "Năm 1426–1427, nghĩa quân tiến ra Bắc, thắng lớn ở Tốt Động – Chúc Động (11/1426), diệt viện binh Liễu Thăng tại Chi Lăng – Xương Giang (10/1427), tổ chức Hội thề Đông Quan (10/12/1427) và viết Bình Ngô đại cáo, chấm dứt hơn 20 năm đô hộ của nhà Minh."
+            ]
+          },
+          sets: [
+            {
+              name: "Đề 1: Nhận biết sự kiện & mốc thời gian (Biết)",
+              questions: [
+                {
+                  id: "b16_1_1",
+                  level: "Biết",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Sau khi xâm lược Đại Ngu (1407), nhà Minh đã đổi tên nước ta thành gì và chia thành các cấp hành chính nào?",
+                  options: ["Quận Giao Chỉ, chia thành các phủ, huyện", "Trấn Giao Châu, chia thành các đạo thừa tuyên", "An Nam đô hộ phủ, chia thành các lộ", "Đại Việt quận, chia thành các châu, giáp"],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "Năm 1407, nhà Minh đổi Đại Ngu thành quận Giao Chỉ và chia thành các phủ, huyện để cai trị (SGK tr. 78)."
+                },
+                {
+                  id: "b16_1_2",
+                  level: "Biết",
+                  cap: "Tìm hiểu lịch sử",
+                  q: "Sự kiện nào diễn ra vào năm 1416 trước khi Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn?",
+                  options: ["Hội thề Lũng Nhai với 18 hào kiệt", "Chiến thắng Tốt Động – Chúc Động", "Hội thề Đông Quan", "Giải phóng Nghệ An"],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Năm 1416, Lê Lợi cùng 18 hào kiệt tổ chức Hội thề ở Lũng Nhai (Thanh Hóa), quyết tâm đánh đuổi giặc Minh (SGK tr. 79)."
+                },
+                {
+                  id: "b16_1_3",
+                  level: "Biết",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Trong giai đoạn 1418–1423, nghĩa quân Lam Sơn đã ba lần rút lên vùng núi nào để trụ vững?",
+                  options: ["Núi Chí Linh", "Núi Ba Vì", "Núi Yên Tử", "Núi Hồng Lĩnh"],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Giai đoạn đầu khởi nghĩa, nghĩa quân gặp nhiều khó khăn, phải ba lần rút lên vùng núi Chí Linh (Thanh Hóa) (SGK tr. 79)."
+                },
+                {
+                  id: "b16_1_4",
+                  level: "Biết",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Tác phẩm nào do Nguyễn Trãi soạn thảo được ví như bản Tuyên ngôn Độc lập đầu thế kỉ XV?",
+                  options: ["Bình Ngô đại cáo", "Đại thành toán pháp", "Hồng Đức quốc âm thi tập", "Vạn Kiếp tông bí truyền thư"],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "Mục 'Kết nối với văn học' (SGK tr. 82) khẳng định Bình Ngô đại cáo của Nguyễn Trãi được coi là bản Tuyên ngôn Độc lập đầu thế kỉ XV."
+                }
+              ]
+            },
+            {
+              name: "Đề 2: Khai thác tư liệu & tuyến phụ (Hiểu)",
+              questions: [
+                {
+                  id: "b16_2_1",
+                  level: "Hiểu",
+                  cap: "Tìm hiểu lịch sử",
+                  q: "Vì sao Nguyễn Chích hiến kế đánh chiếm Nghệ An vào cuối năm 1424?",
+                  options: [
+                    "Vì Nghệ An là nơi hiểm yếu, đất rộng, người đông, làm bàn đạp mở rộng lực lượng rồi tiến ra Đông Quan",
+                    "Vì ở Nghệ An không có đồn lũy của quân Minh đóng giữ",
+                    "Vì quân Minh đã rút hết khỏi vùng Bắc Bộ",
+                    "Vì Nghệ An nằm sát biên giới phía Bắc nên dễ cầu viện"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "Theo Tư liệu 2 (SGK tr. 80), Nghệ An hiểm yếu, đất rộng, người đông, giúp nghĩa quân xây dựng lực lượng rồi quay ra Đông Quan."
+                },
+                {
+                  id: "b16_2_2",
+                  level: "Hiểu",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Chủ trương tạm hòa hoãn với quân Minh trong giai đoạn 1418–1423 có ý nghĩa gì?",
+                  options: [
+                    "Tranh thủ thời gian củng cố lực lượng, bảo toàn nghĩa quân và tìm hướng phát triển mới",
+                    "Chấm dứt hẳn cuộc khởi nghĩa để chờ thời cơ khác",
+                    "Nhường toàn bộ vùng Thanh Hóa cho quân Minh quản lí",
+                    "Chuyển toàn bộ lực lượng sang Ai Lao"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "SGK tr. 79 & SGV tr. 159 nêu rõ: tạm hòa hoãn giúp nghĩa quân củng cố, bảo toàn lực lượng trong lúc khó khăn và tìm phương hướng mới."
+                },
+                {
+                  id: "b16_2_3",
+                  level: "Hiểu",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Theo mục 'Kết nối với địa lí' (SGK tr. 78), vị trí Lam Sơn có thuận lợi gì cho việc dựng căn cứ khởi nghĩa?",
+                  options: [
+                    "Địa thế đồi núi hiểm trở bên tả ngạn sông Chu, nối miền núi – miền biển và Nghệ An với Đông Quan",
+                    "Nằm ngay giữa đồng bằng ven biển bằng phẳng, không có núi rừng che chắn",
+                    "Nằm ở cửa sông Hồng, thuận tiện cho hạm đội tàu lớn neo đậu",
+                    "Nằm tách biệt hoàn toàn với các tuyến đường giao thông"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Lam Sơn nằm phía tây Thanh Hóa, tả ngạn sông Chu, địa thế hiểm trở và là mạch nối miền núi – biển, Nghệ An với Đông Quan."
+                },
+                {
+                  id: "b16_2_4",
+                  level: "Hiểu",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Việc tổ chức Hội thề Đông Quan (10/12/1427) và mở đường cho quân Minh rút về nước thể hiện nét đặc sắc gì?",
+                  options: [
+                    "Mưu lược kết hợp tinh thần nhân đạo, vừa kết thúc chiến tranh nhanh chóng vừa giữ hòa bình lâu dài",
+                    "Sự thỏa hiệp yếu ớt vì nghĩa quân không đủ sức đánh chiếm Đông Quan",
+                    "Sự lệ thuộc ngoại giao vào triều đình nhà Minh",
+                    "Tất cả các ý trên"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "Theo SGV tr. 160, dụ hàng và Hội thề Đông Quan thể hiện kế sách tài tình, sáng tạo và tinh thần nhân đạo, bảo toàn lực lượng và lập lại hòa bình."
+                }
+              ]
+            },
+            {
+              name: "Đề 3: Xử lí lược đồ & diễn biến chiến sự (Vận dụng)",
+              questions: [
+                {
+                  id: "b16_3_1",
+                  level: "Vận dụng",
+                  cap: "Tìm hiểu lịch sử",
+                  q: "Quan sát lược đồ trận Chi Lăng – Xương Giang (Hình 4, SGK tr. 81), chuỗi thắng lợi của quân ta diễn ra theo trình tự địa lí nào?",
+                  options: [
+                    "Ải Chi Lăng (Lạng Sơn) -> Cần Trạm, Phố Cát, Xương Giang (Bắc Ninh ngày nay)",
+                    "Xương Giang -> Ải Chi Lăng -> Tốt Động",
+                    "Đông Quan -> Tây Đô -> Nghệ An",
+                    "Lục Đầu Giang -> Bạch Đằng -> Vân Đồn"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "Tháng 10/1427, quân ta phục kích diệt Liễu Thăng ở ải Chi Lăng (Lạng Sơn), rồi thắng tiếp ở Cần Trạm, Phố Cát và Xương Giang (Bắc Ninh) (SGK tr. 81)."
+                },
+                {
+                  id: "b16_3_2",
+                  level: "Vận dụng",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Vì sao thắng lợi ở Nghệ An (cuối năm 1424) được xem là bước ngoặt làm thay đổi cục diện khởi nghĩa Lam Sơn?",
+                  options: [
+                    "Thoát khỏi thế bị bao vây ở miền núi, mở rộng địa bàn từ Thanh Hóa đến đèo Hải Vân và tạo đà tiến ra Bắc",
+                    "Làm quân Minh đầu hàng vô điều kiện ngay trong năm 1424",
+                    "Giúp nghĩa quân không cần tổ chức thêm trận đánh nào ở phía Bắc",
+                    "Chuyển kinh đô từ Thăng Long vào Nghệ An"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "Giải phóng Nghệ An rồi mở rộng tới đèo Hải Vân làm thay đổi căn bản cục diện và so sánh lực lượng có lợi cho ta (SGK tr. 80)."
+                },
+                {
+                  id: "b16_3_3",
+                  level: "Vận dụng",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Khác biệt căn bản giữa khởi nghĩa Lam Sơn với các cuộc kháng chiến thời Lý, Trần là gì?",
+                  options: [
+                    "Là cuộc khởi nghĩa giải phóng dân tộc diễn ra khi đất nước đang bị ngoại xâm đô hộ",
+                    "Chỉ do quân đội triều đình chiến đấu, nhân dân không tham gia",
+                    "Diễn ra trên vùng biển đảo là chủ yếu",
+                    "Không sử dụng chiến thuật phục kích hay đánh vào tiếp viện"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "Khởi nghĩa Lam Sơn là chiến tranh giải phóng dân tộc lật đổ ách đô hộ của nhà Minh, khác với kháng chiến bảo vệ độc lập khi có triều đình độc lập (SBT tr. 54)."
+                },
+                {
+                  id: "b16_3_4",
+                  level: "Vận dụng",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Câu chuyện Lê Lai cứu chủ (1418/1419) và nhân dân Nghệ An tiếp lương, gia nhập nghĩa quân phản ánh nguyên nhân thắng lợi nào?",
+                  options: [
+                    "Tinh thần yêu nước, đoàn kết, hi sinh vì độc lập dân tộc của toàn dân và nghĩa quân",
+                    "Sự suy sụp tự nhiên của nhà Minh mà không cần đấu tranh",
+                    "Nguồn viện trợ vũ khí từ nước ngoài",
+                    "Ưu thế tuyệt đối về quân số ngay từ ngày đầu"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Nhân dân đồng lòng góp sức, chiến đấu gian khổ cùng đường lối lãnh đạo sáng tạo là nguyên nhân quyết định thắng lợi (SGK tr. 82)."
+                }
+              ]
+            },
+            {
+              name: "Đề 4: Đánh giá vai trò nhân vật & ý nghĩa lịch sử (Vận dụng cao)",
+              questions: [
+                {
+                  id: "b16_4_1",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Khi đánh giá vai trò của Lê Lợi và Nguyễn Trãi trong khởi nghĩa Lam Sơn, nhận định nào toàn diện và chính xác nhất?",
+                  options: [
+                    "Lê Lợi là linh hồn, chủ tướng lãnh đạo tối cao; Nguyễn Trãi là nhà mưu lược, quân sư xuất sắc về quân sự, ngoại giao và tư tưởng",
+                    "Nguyễn Trãi chỉ lo soạn thảo văn chương sau khi chiến tranh kết thúc",
+                    "Lê Lợi chỉ đóng vai trò biểu trưng, mọi kế sách đều do tướng lĩnh địa phương quyết định",
+                    "Hai nhân vật chỉ tham gia ở giai đoạn cuối năm 1427"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "SGK & SGV nhấn mạnh sự kết hợp giữa lãnh tụ tối cao Lê Lợi và quân sư – nhà tư tưởng – ngoại giao Nguyễn Trãi tạo nên đường lối sáng tạo."
+                },
+                {
+                  id: "b16_4_2",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Ý nghĩa lớn nhất của khởi nghĩa Lam Sơn đối với tiến trình lịch sử dân tộc đầu thế kỉ XV là gì?",
+                  options: [
+                    "Chấm dứt hơn 20 năm đô hộ của nhà Minh, khôi phục độc lập và mở ra thời kì phát triển mới (Vương triều Lê sơ)",
+                    "Đưa Đại Việt trở thành quốc gia theo chế độ cộng hòa",
+                    "Chấm dứt hoàn toàn mọi mâu thuẫn phong kiến trong nước",
+                    "Xóa bỏ nền kinh tế nông nghiệp truyền thống"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "Khởi nghĩa Lam Sơn chấm dứt ách đô hộ nhà Minh, khôi phục nền độc lập và mở ra kỉ nguyên phát triển mới (SGK tr. 77, 82)."
+                },
+                {
+                  id: "b16_4_3",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Trong chiến dịch phản công tháng 10/1427, việc Lê Lợi sai người mang ấn tín và thư báo tin Liễu Thăng tử trận cho Mộc Thạnh thể hiện nghệ thuật gì?",
+                  options: [
+                    "Đánh vào tâm lí hoang mang của địch, làm tan rã ý chí chiến đấu mà không tốn thêm nhiều xương máu",
+                    "Xin Mộc Thạnh đứng ra làm trung gian hòa giải với Vương Thông",
+                    "Mời quân Mộc Thạnh tiến sâu vào Thăng Long để thương lượng",
+                    "Bỏ mặc chiến trường phía Đông Bắc"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "Tin Liễu Thăng tử trận khiến cánh quân Mộc Thạnh khiếp sợ rút chạy, thể hiện nghệ thuật đánh địch cả về quân sự lẫn tâm lí (SGK tr. 81)."
+                },
+                {
+                  id: "b16_4_4",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Vì sao các cuộc khởi nghĩa của Trần Ngỗi, Trần Quý Khoáng thất bại trong khi khởi nghĩa Lam Sơn lại thắng lợi?",
+                  options: [
+                    "Khởi nghĩa Lam Sơn quy tụ được sự đoàn kết rộng rãi của nhân dân và có đường lối, chiến lược – sách lược đúng đắn, thống nhất",
+                    "Vì quân Minh lúc đó không còn quan tâm đến Giao Chỉ",
+                    "Vì Lam Sơn có nhiều thành lũy kiên cố hơn Thăng Long",
+                    "Vì nhà Minh tự rút quân do khủng hoảng nội bộ"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "SGK & SGV chỉ ra sự đồng lòng của toàn dân cùng đường lối lãnh đạo thống nhất, sáng tạo là chìa khóa thắng lợi của Lam Sơn."
+                }
+              ]
+            },
+            {
+              name: "Đề 5: Vận dụng thực tiễn & giải quyết vấn đề (Vận dụng cao)",
+              questions: [
+                {
+                  id: "b16_5_1",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Từ bài học 'lấy ít địch nhiều, lấy đại nghĩa thắng hung tàn' và 'dựa vào sức dân' trong khởi nghĩa Lam Sơn, học sinh nên làm gì trong học tập và rèn luyện hằng ngày?",
+                  options: [
+                    "Xây dựng tinh thần đoàn kết, tương trợ bạn bè, kiên trì vượt khó khi gặp bài toán hay dự án khó",
+                    "Chỉ làm việc cá nhân, không chia sẻ kinh nghiệm học tập với ai",
+                    "Bỏ cuộc ngay khi gặp thử thách ban đầu",
+                    "Chỉ học thuộc lòng mà không cần tìm hiểu bản chất vấn đề"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Vận dụng bài học đoàn kết và ý chí bền bỉ của nghĩa quân Lam Sơn vào việc học tập hợp tác, vượt khó và rèn luyện bản thân."
+                },
+                {
+                  id: "b16_5_2",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Khi tham gia thuyết trình hoặc thiết kế infographic giới thiệu về khu di tích Lam Kinh (Thanh Hóa) cho du khách, em cần làm nổi bật giá trị nào?",
+                  options: [
+                    "Vùng đất địa linh nhân kiệt gắn với khởi nghĩa Lam Sơn, lăng mộ các vua Lê và di sản Bia Vĩnh Lăng do Nguyễn Trãi soạn",
+                    "Chỉ giới thiệu các công trình xây dựng hiện đại mới hoàn thành",
+                    "Bỏ qua bối cảnh lịch sử kháng chiến chống quân Minh",
+                    "Chỉ liệt kê tên các loài cây trong rừng"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Lam Kinh gắn liền với khởi nghĩa Lam Sơn, vương triều Lê sơ và bia Vĩnh Lăng – nguồn tư liệu lịch sử quý giá (SGK tr. 79; SGV tr. 157)."
+                },
+                {
+                  id: "b16_5_3",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Trong công cuộc bảo vệ chủ quyền và phát triển đất nước hiện nay, bài học từ việc kết hợp đấu tranh kiên quyết với giải pháp hòa bình, ngoại giao (như Hội thề Đông Quan) có ý nghĩa gì?",
+                  options: [
+                    "Giữ vững nguyên tắc độc lập, chủ quyền lãnh thổ đồng thời phát huy ngoại giao, nhân văn để giữ môi trường hòa bình, ổn định",
+                    "Chỉ dùng biện pháp quân sự trong mọi tình huống tranh chấp",
+                    "Từ bỏ nguyên tắc chủ quyền để tránh mọi va chạm",
+                    "Không cần quan tâm đến yếu tố đoàn kết toàn dân"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "SGV tr. 160–161 nhấn mạnh bài học dựa vào sức dân, đoàn kết toàn dân và kết hợp cứng rắn về nguyên tắc với mềm dẻo về sách lược."
+                },
+                {
+                  id: "b16_5_4",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Nếu được giao nhiệm vụ lập sơ đồ tư duy ôn tập nhanh cho nhóm bạn trước giờ kiểm tra về khởi nghĩa Lam Sơn, cách sắp xếp nào khoa học nhất?",
+                  options: [
+                    "Chia theo 4 mốc/giai đoạn chính (1407–1418; 1418–1423; 1424–1425; 1426–1427) kèm nhân vật tiêu biểu, nguyên nhân và ý nghĩa",
+                    "Liệt kê ngẫu nhiên các tên trận đánh không theo năm tháng",
+                    "Chỉ chép lại nguyên văn toàn bộ SGK",
+                    "Chỉ ghi tên các tướng giặc mà bỏ qua diễn biến của ta"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "Sắp xếp theo tiến trình thời gian gắn với nhân vật, nguyên nhân và ý nghĩa giúp hệ thống hóa và khắc sâu kiến thức hiệu quả."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "bai17",
+          chapter: "Chương 6",
+          name: "Bài 17: Đại Việt thời Lê sơ (1428 – 1527)",
+          pageRef: "SGK tr. 83–88 · SBT tr. 56–59",
+          corePoints: [
+            "Năm 1428, Lê Lợi lên ngôi Hoàng đế, lập nhà Lê sơ, niên hiệu Thuận Thiên, quốc hiệu Đại Việt, đóng đô ở Thăng Long; bộ máy nhà nước hoàn chỉnh dưới thời Lê Thánh Tông (sáu bộ, 13 đạo thừa tuyên với Đô ti – Thừa ti – Hiến ti, phủ, huyện/châu, xã/sách/động).",
+            "Ban hành bộ Quốc triều hình luật (Luật Hồng Đức); kiên quyết bảo vệ chủ quyền và mở rộng biên giới phía Nam (năm 1471 mở rộng đến đèo Cù Mông / khu vực tỉnh Phú Yên theo SGK).",
+            "Kinh tế phục hồi và phát triển: phép quân điền, quan Khuyến nông sứ – Hà đê sứ – Đồn điền sứ; làng nghề thủ công chuyên nghiệp (gốm Chu Đậu, Bát Tràng, dệt lụa); chợ và thương cảng (Vân Đồn, Hội Thống, Tam Kỳ).",
+            "Xã hội phân hóa rõ rệt (quý tộc, địa chủ, nông dân, thợ thủ công, thương nhân, nô tì giảm dần); Nho giáo giữ vị trí độc tôn, giáo dục – khoa cử phát triển (dựng bia Tiến sĩ ở Văn Miếu – Quốc Tử Giám).",
+            "Danh nhân văn hóa tiêu biểu: Nguyễn Trãi, Lê Thánh Tông (Hội Tao đàn, Hồng Đức quốc âm thi tập), Ngô Sỹ Liên (Đại Việt sử kí toàn thư), Lương Thế Vinh (Đại thành toán pháp)."
+          ],
+          yccd: [
+            "Mô tả được sự thành lập nhà Lê sơ và bộ máy nhà nước, pháp luật, bảo vệ lãnh thổ.",
+            "Nhận biết được tình hình kinh tế – xã hội thời Lê sơ (nông nghiệp, thủ công nghiệp, thương nghiệp, các tầng lớp).",
+            "Giới thiệu được thành tựu văn hóa, giáo dục và một số danh nhân tiêu biểu; vận dụng hiểu biết để giới thiệu di sản và giá trị lịch sử."
+          ],
+          sideLines: [
+            "Hình 1 (tr. 83) & Em có biết? (tr. 85): Bình gốm hoa lam vẽ thiên nga (Bảo vật quốc gia) và khoảng 240.000 đồ gốm Chu Đậu trục vớt ở tàu đắm Cù Lao Chàm.",
+            "Em có biết? (tr. 84): Quốc triều hình luật gồm 722 điều, được Phan Huy Chú đánh giá 'Thật là cái mẫu mực để trị nước...'.",
+            "Tư liệu 1 (tr. 85): Lời căn dặn của Lê Thánh Tông năm 1473: 'Một thước núi, một tấc sông của ta, lẽ nào lại nên vứt bỏ?...'.",
+            "Kết nối với văn học & văn hóa (tr. 86–87): Hội Tao đàn (28 thành viên, Lê Thánh Tông làm Chủ soái); Tư liệu 2 (1484): Thân Nhân Trung viết 'Hiền tài là nguyên khí của quốc gia'.",
+            "Luyện tập – Vận dụng (tr. 88): Điều 388, 374–375, 308 của Luật Hồng Đức thể hiện quyền lợi của phụ nữ."
+          ],
+          quizImage: {
+            title: "Đố tranh & Tư liệu tuyến phụ – Bài 17",
+            prompt: "Quan sát Hình 1 (Bình gốm hoa lam vẽ thiên nga), Hình 4 (Bình gốm Chu Đậu năm 1450 tại Bảo tàng Top-ka-pi, Thổ Nhĩ Kỳ) và Hình 6 (Bia Tiến sĩ đầu tiên tại Văn Miếu – Quốc Tử Giám). Những hiện vật này chứng tỏ điều gì về Đại Việt thời Lê sơ?",
+            options: [
+              "Trình độ thủ công nghiệp tinh xảo vươn tầm xuất khẩu quốc tế cùng nền giáo dục – khoa cử đề cao hiền tài",
+              "Kinh tế thời Lê sơ chỉ tự cung tự cấp trong từng làng xã, không giao lưu bên ngoài",
+              "Giáo dục thời Lê sơ chưa có khoa thi và chưa coi trọng người đỗ đạt",
+              "Nghệ thuật gốm sứ chỉ mới xuất hiện lần đầu ở nước ta"
+            ],
+            answer: 0,
+            explain: "Gốm Chu Đậu xuất khẩu tới tận nước ngoài và bia Tiến sĩ tôn vinh kẻ sĩ thể hiện sự phát triển rực rỡ của kinh tế và giáo dục – văn hóa thời Lê sơ."
+          },
+          sourcePassage: {
+            title: "Ngữ liệu tổng hợp: Quốc gia hưng thịnh và văn hiến thời Lê sơ",
+            hint: "Đọc đoạn tư liệu tổng hợp (SGK tr. 83–88 & tư liệu tuyến phụ) để trả lời các câu hỏi.",
+            paragraphs: [
+              "Năm 1428, Lê Lợi lên ngôi Hoàng đế, lập nhà Lê sơ, đặt quốc hiệu Đại Việt, đóng đô ở Thăng Long. Dưới thời Lê Thánh Tông, bộ máy nhà nước hoàn chỉnh với sáu bộ ở trung ương và 13 đạo thừa tuyên ở địa phương; ban hành Quốc triều hình luật và kiên quyết giữ vững, mở rộng cương vực.",
+              "Kinh tế phát triển nhờ phép quân điền, thủy lợi, đồn điền; thủ công nghiệp nổi bật với gốm Chu Đậu, Bát Tràng, dệt lụa; buôn bán sôi động ở chợ quê và các thương cảng Vân Đồn, Hội Thống, Tam Kỳ.",
+              "Nho giáo chiếm vị trí độc tôn, giáo dục – khoa cử phát triển mạnh mẽ với Quốc Tử Giám và bia đá tôn vinh Tiến sĩ ('Hiền tài là nguyên khí của quốc gia').",
+              "Thời Lê sơ hội tụ nhiều danh nhân văn hóa xuất chúng như Nguyễn Trãi, Lê Thánh Tông, Ngô Sỹ Liên, Lương Thế Vinh, đưa chế độ quân chủ Đại Việt lên đỉnh cao."
+            ]
+          },
+          sets: [
+            {
+              name: "Đề 1: Nhận biết thể chế, kinh tế & danh nhân (Biết)",
+              questions: [
+                {
+                  id: "b17_1_1",
+                  level: "Biết",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Năm 1428, sau khi khởi nghĩa Lam Sơn thắng lợi, Lê Lợi lên ngôi Hoàng đế, đặt tên nước là gì và đóng đô ở đâu?",
+                  options: ["Đại Việt, đóng đô ở Thăng Long", "Đại Ngu, đóng đô ở Tây Đô", "Đại Cồ Việt, đóng đô ở Hoa Lư", "Vạn Xuân, đóng đô ở Long Biên"],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "Năm 1428, Lê Lợi lập nhà Lê sơ, niên hiệu Thuận Thiên, khôi phục quốc hiệu Đại Việt và đóng đô ở Thăng Long (SGK tr. 83)."
+                },
+                {
+                  id: "b17_1_2",
+                  level: "Biết",
+                  cap: "Tìm hiểu lịch sử",
+                  q: "Bộ luật tiêu biểu được ban hành dưới thời Lê sơ là gì?",
+                  options: ["Quốc triều hình luật (Luật Hồng Đức)", "Hình thư", "Hoàng Việt luật lệ", "Khâm định Đại Nam hội điển sự lệ"],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "Nhà Lê sơ hoàn thiện pháp luật với bộ Quốc triều hình luật (Luật Hồng Đức) (SGK tr. 84)."
+                },
+                {
+                  id: "b17_1_3",
+                  level: "Biết",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Tác phẩm 'Đại thành toán pháp' là công trình của danh nhân nào thời Lê sơ?",
+                  options: ["Lương Thế Vinh", "Ngô Sỹ Liên", "Thân Nhân Trung", "Đỗ Nhuận"],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "Lương Thế Vinh (đỗ Trạng nguyên năm 1463) là nhà toán học nổi tiếng với sách Đại thành toán pháp (SGK tr. 88)."
+                },
+                {
+                  id: "b17_1_4",
+                  level: "Biết",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Các thương cảng nào dưới đây được nhắc đến trong hoạt động buôn bán với nước ngoài thời Lê sơ?",
+                  options: ["Vân Đồn, Hội Thống, Tam Kỳ", "Óc Eo, Gia Định, Hà Tiên", "Phố Hiến, Hội An, Đà Nẵng", "Thăng Long, Cổ Loa, Hoa Lư"],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "SGK tr. 86 nêu các thương cảng như Vân Đồn (Quảng Ninh), Hội Thống (Hà Tĩnh), Tam Kỳ (Quảng Nam)."
+                }
+              ]
+            },
+            {
+              name: "Đề 2: Khai thác tư liệu & chính sách phát triển (Hiểu)",
+              questions: [
+                {
+                  id: "b17_2_1",
+                  level: "Hiểu",
+                  cap: "Tìm hiểu lịch sử",
+                  q: "Qua Tư liệu 2 (bia Tiến sĩ năm 1484: 'Hiền tài là nguyên khí của quốc gia'), vì sao nhà Lê sơ chú trọng giáo dục và khoa cử?",
+                  options: [
+                    "Vì coi người hiền tài là nền tảng làm nên sức mạnh, sự hưng thịnh của quốc gia",
+                    "Vì muốn hạn chế việc bổ nhiệm quan lại từ các địa phương",
+                    "Vì chỉ muốn đào tạo người làm nghề buôn bán đường biển",
+                    "Vì Nho giáo cấm mở trường học ở kinh thành"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "Thân Nhân Trung khẳng định hiền tài là nguyên khí quốc gia, nguyên khí thịnh thì thế nước mạnh, nên nhà nước coi trọng giáo dục – thi cử (SGK tr. 87)."
+                },
+                {
+                  id: "b17_2_2",
+                  level: "Hiểu",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Phép quân điền và các chức quan như Khuyến nông sứ, Hà đê sứ, Đồn điền sứ có tác dụng gì đối với nông nghiệp thời Lê sơ?",
+                  options: [
+                    "Khuyến khích sản xuất, khai khẩn đất hoang, bảo vệ thủy lợi và chia đều ruộng công, giúp nông nghiệp mau phục hồi",
+                    "Xóa bỏ hoàn toàn mọi loại ruộng đất công ở làng xã",
+                    "Chuyển toàn bộ ruộng lúa thành đồng cỏ chăn nuôi cừu",
+                    "Ngăn cấm nông dân cày cấy vào mùa xuân"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Các chính sách này thúc đẩy khẩn hoang, thủy lợi và ổn định đời sống nông dân, giúp nông nghiệp phát triển nhanh (SGK tr. 85)."
+                },
+                {
+                  id: "b17_2_3",
+                  level: "Hiểu",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Điểm tiến bộ của Luật Hồng Đức qua các điều 388, 374–375, 308 (SGK tr. 88) là gì?",
+                  options: [
+                    "Tôn trọng và bảo vệ quyền lợi của người phụ nữ (quyền thừa kế, chia đôi tài sản vợ chồng, quyền bỏ chồng khi bị ruồng bỏ)",
+                    "Tước bỏ mọi quyền tài sản của phụ nữ trong gia đình",
+                    "Chỉ áp dụng pháp luật riêng cho tầng lớp nô tì",
+                    "Quy định mọi tranh chấp đều do địa chủ tự xử"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "Luật Hồng Đức có tính nhân văn, coi trọng quyền lợi của người phụ nữ trong thừa kế, tài sản và hôn nhân (SGV tr. 170)."
+                },
+                {
+                  id: "b17_2_4",
+                  level: "Hiểu",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Vì sao dưới thời Lê sơ, Nho giáo chiếm vị trí độc tôn còn Phật giáo và Đạo giáo bị hạn chế?",
+                  options: [
+                    "Nhà nước quân chủ đề cao Nho giáo làm hệ tư tưởng chính thống để củng cố kỉ cương, quản lí đất nước tập quyền",
+                    "Vì Phật giáo và Đạo giáo không còn tín đồ nào ở Đại Việt",
+                    "Vì vua Lê Thánh Tông cấm sáng tác thơ văn chữ Nôm",
+                    "Vì nhân dân không còn thờ cúng tổ tiên"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "Thời Lê sơ, Nho giáo được đề cao và chiếm vị trí độc tôn, phù hợp với việc xây dựng nhà nước quân chủ tập quyền chặt chẽ (SGK tr. 86)."
+                }
+              ]
+            },
+            {
+              name: "Đề 3: So sánh & phân tích biến đổi kinh tế – xã hội (Vận dụng)",
+              questions: [
+                {
+                  id: "b17_3_1",
+                  level: "Vận dụng",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "So với kinh tế thời Trần, điểm khác biệt nổi bật trong nông nghiệp và thủ công nghiệp thời Lê sơ là gì?",
+                  options: [
+                    "Đặt phép quân điền chia ruộng công, hình thành các làng nghề thủ công chuyên nghiệp và gốm sứ xuất khẩu mạnh",
+                    "Khuyến khích lập nhiều điền trang, thái ấp lớn và cấm buôn bán hàng thủ công ra nước ngoài",
+                    "Bỏ hẳn nghề làm gốm và dệt lụa truyền thống",
+                    "Không còn hoạt động trao đổi hàng hóa giữa các vùng"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Thời Lê sơ đặt phép quân điền (khác điền trang/thái ấp thời Trần) và phát triển làng nghề chuyên nghiệp, gốm sứ xuất khẩu (SBT tr. 59, 87)."
+                },
+                {
+                  id: "b17_3_2",
+                  level: "Vận dụng",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Sự kiện trục vớt khoảng 240.000 đồ gốm Chu Đậu ở tàu đắm Cù Lao Chàm (SGK tr. 86) cho thấy điều gì?",
+                  options: [
+                    "Gốm sứ Việt Nam thế kỉ XV có quy mô sản xuất lớn và tham gia vào mạng lưới giao thương hàng hải quốc tế",
+                    "Nghề làm gốm ở Chu Đậu chỉ mới hình thành vào thế kỉ XIX",
+                    "Thương nhân nước ngoài không quan tâm đến gốm sứ Đại Việt",
+                    "Tất cả các ý trên"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Hàng trăm nghìn đồ gốm Chu Đậu trên tàu đắm Cù Lao Chàm minh chứng cho sức sản xuất và xuất khẩu gốm sứ phát triển của Đại Việt (SGK tr. 86)."
+                },
+                {
+                  id: "b17_3_3",
+                  level: "Vận dụng",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Tình hình xã hội thời Lê sơ có đặc điểm nào nổi bật?",
+                  options: [
+                    "Phân hóa các tầng lớp với địa vị khác biệt; nông dân đông đảo, thương nhân không được coi trọng, nô tì giảm dần",
+                    "Xã hội hoàn toàn bình đẳng, không có sự phân biệt giữa quý tộc và bình dân",
+                    "Tầng lớp nô tì chiếm đa số tuyệt đối trong dân cư",
+                    "Thương nhân nắm giữ toàn bộ quyền lực chính trị"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "SGK tr. 86 nêu rõ xã hội phân hóa rõ rệt, phân biệt quý tộc – bình dân được quy định bởi pháp luật và nô tì có xu hướng giảm."
+                },
+                {
+                  id: "b17_3_4",
+                  level: "Vận dụng",
+                  cap: "Tìm hiểu lịch sử",
+                  q: "Dưới thời Lê Thánh Tông, bộ máy chính quyền ở mỗi đạo thừa tuyên gồm ba cơ quan nào?",
+                  options: ["Đô ti, Thừa ti, Hiến ti", "Lại ti, Binh ti, Hình ti", "Quốc sử viện, Hàn lâm viện, Ngự sử đài", "Phủ, Huyện, Xã"],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "Sơ đồ Hình 2 (SGK tr. 83) và SBT tr. 58 thể hiện ở đạo/thừa tuyên có Đô ti, Thừa ti, Hiến ti."
+                }
+              ]
+            },
+            {
+              name: "Đề 4: Đánh giá đỉnh cao quân chủ & danh nhân (Vận dụng cao)",
+              questions: [
+                {
+                  id: "b17_4_1",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Vì sao có thể khẳng định Vương triều Lê sơ đưa chế độ quân chủ Đại Việt phát triển đến đỉnh cao, nhất là dưới thời Lê Thánh Tông?",
+                  options: [
+                    "Bộ máy nhà nước tập quyền hoàn chỉnh, pháp luật tiến bộ (Luật Hồng Đức), kinh tế – giáo dục – văn hóa – khoa học phát triển rực rỡ và giữ vững lãnh thổ",
+                    "Vì nhà Lê sơ bãi bỏ hoàn toàn mọi thiết chế hành chính địa phương",
+                    "Vì thời Lê sơ không còn tổ chức thi cử tuyển chọn nhân tài",
+                    "Vì nước ta thu hẹp lãnh thổ chỉ còn vùng đồng bằng sông Hồng"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "SGK tr. 77 và SGV tr. 164 khái quát sự hoàn thiện thể chế, luật pháp, kinh tế, văn hóa, giáo dục dưới thời Lê sơ, đỉnh cao là Lê Thánh Tông."
+                },
+                {
+                  id: "b17_4_2",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Tư tưởng 'chở thuyền cũng là dân, lật thuyền cũng là dân' của Nguyễn Trãi có giá trị sâu sắc như thế nào đối với việc cầm quyền?",
+                  options: [
+                    "Nhắc nhở người cầm quyền phải lấy dân làm gốc, chăm lo đời sống nhân dân thì chính quyền mới bền vững",
+                    "Khuyến khích thu thuế thật cao để xây dựng cung điện",
+                    "Cho rằng dân chúng không có vai trò gì đối với vận mệnh triều đại",
+                    "Chỉ áp dụng cho việc đóng thuyền vượt biển"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "SGK tr. 87 khẳng định tư tưởng lấy dân làm gốc của Nguyễn Trãi là bài học quý báu cho công cuộc xây dựng và bảo vệ đất nước muôn đời."
+                },
+                {
+                  id: "b17_4_3",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Sự ra đời của Hội Tao đàn (Nhị thập bát tú) do Lê Thánh Tông sáng lập phản ánh điều gì?",
+                  options: [
+                    "Đời sống văn học cung đình phát triển cao, khuyến khích sáng tác cả chữ Hán và chữ Nôm, đề cao trí tuệ và văn hóa dân tộc",
+                    "Việc cấm đoán mọi hoạt động thơ ca trong cả nước",
+                    "Sự chấm dứt của nền sử học và địa lí học thời Lê sơ",
+                    "Việc thay thế hoàn toàn chữ viết bằng kí hiệu toán học"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "Hội Tao đàn gồm 28 thành viên do Lê Thánh Tông làm Chủ soái đánh dấu bước phát triển cao của văn chương đương thời (SGK tr. 86–88)."
+                },
+                {
+                  id: "b17_4_4",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Qua Tư liệu 1 (lời căn dặn của Lê Thánh Tông năm 1473), nhận xét nào đúng về chủ trương bảo vệ lãnh thổ của nhà Lê sơ?",
+                  options: [
+                    "Kiên quyết giữ gìn từng tấc đất tổ tiên để lại, không nhượng bộ hay để lấn chiếm biên giới",
+                    "Sẵn sàng nhượng đất biên giới để giữ hòa khí tạm thời",
+                    "Chỉ quan tâm mở rộng về phía Nam mà bỏ mặc biên giới phía Bắc",
+                    "Giao toàn quyền quyết định biên giới cho sứ thần tự xử lí không cần nguyên tắc"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "Lời dặn 'Một thước núi, một tấc sông của ta, lẽ nào lại nên vứt bỏ?' thể hiện quyết tâm sắt đá bảo vệ chủ quyền lãnh thổ (SGK tr. 85)."
+                }
+              ]
+            },
+            {
+              name: "Đề 5: Vận dụng thực tiễn & bảo tồn di sản (Vận dụng cao)",
+              questions: [
+                {
+                  id: "b17_5_1",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Ngày nay, truyền thống 'Hiền tài là nguyên khí của quốc gia' được tiếp nối qua hoạt động nào ở Văn Miếu – Quốc Tử Giám?",
+                  options: [
+                    "Tổ chức vinh danh thủ khoa xuất sắc, khuyến học – khuyến tài và bảo tồn vườn bia Tiến sĩ",
+                    "Đóng cửa khu di tích đối với học sinh, sinh viên",
+                    "Thay thế việc học tập bằng các trò chơi may rủi",
+                    "Chỉ trưng bày cổ vật mà không gắn với giáo dục"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "SBT tr. 81 gợi ý liên hệ các hoạt động vinh danh thủ khoa và tôn vinh hiếu học tại Văn Miếu – Quốc Tử Giám ngày nay."
+                },
+                {
+                  id: "b17_5_2",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Khi tham quan các làng nghề truyền thống (như gốm Bát Tràng, lụa truyền thống...) hoặc làm dự án quảng bá sản phẩm địa phương, bài học nào từ gốm Chu Đậu thời Lê sơ hữu ích nhất?",
+                  options: [
+                    "Giữ gìn kĩ thuật thủ công tinh xảo, sáng tạo mẫu mã phù hợp thị hiếu và xây dựng thương hiệu chất lượng cao",
+                    "Sản xuất ồ ạt, bỏ qua chất lượng và bản sắc văn hóa",
+                    "Từ bỏ nghề truyền thống khi gặp cạnh tranh",
+                    "Không cần tìm hiểu nhu cầu của người tiêu dùng"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Gốm Chu Đậu nổi tiếng nhờ kĩ thuật, mĩ thuật đặc sắc và đáp ứng nhu cầu thị trường, là bài học giá trị cho phát triển làng nghề hiện nay."
+                },
+                {
+                  id: "b17_5_3",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Từ lời dạy của Lê Thánh Tông về giữ gìn từng thước núi, tấc sông, học sinh có thể đóng góp thiết thực gì trong đời sống hiện nay?",
+                  options: [
+                    "Học tốt Lịch sử – Địa lí, tìm hiểu chủ quyền biển đảo – biên giới quốc gia, nói không với thông tin sai lệch về lãnh thổ",
+                    "Cho rằng vấn đề chủ quyền lãnh thổ chỉ dành cho người lớn, học sinh chưa cần quan tâm",
+                    "Chỉ cần biết tên các tỉnh mà không cần hiểu ý nghĩa lịch sử",
+                    "Tất cả các ý trên đều sai"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "SGV tr. 170 nêu giá trị giáo dục ý thức giữ gìn từng tấc đất, bảo vệ chủ quyền quốc gia và trân trọng di sản tổ tiên."
+                },
+                {
+                  id: "b17_5_4",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Tinh thần bình đẳng, tôn trọng quyền lợi phụ nữ trong Luật Hồng Đức gợi mở điều gì cho việc xây dựng gia đình và lớp học văn minh hiện nay?",
+                  options: [
+                    "Tôn trọng, lắng nghe và chia sẻ trách nhiệm công bằng giữa các thành viên, không phân biệt đối xử",
+                    "Chỉ ưu tiên ý kiến của một phía trong mọi quyết định chung",
+                    "Áp đặt khuôn mẫu cũ làm hạn chế cơ hội phát triển của mỗi người",
+                    "Không cần quy tắc ứng xử chung"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "Tinh thần nhân văn, công bằng trong Luật Hồng Đức là tiền đề giá trị cho tư tưởng bình đẳng, tôn trọng lẫn nhau trong xã hội hiện đại."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "bai18",
+          chapter: "Chương 7",
+          name: "Bài 18: Vương quốc Chăm-pa và vùng đất Nam Bộ (Đầu thế kỉ X – đầu thế kỉ XVI)",
+          pageRef: "SGK tr. 89–94 · SBT tr. 60–62",
+          corePoints: [
+            "Vương quốc Chăm-pa: năm 988 lập Vương triều Vi-giay-a, kinh đô chuyển về Vi-giay-a (Đồ Bàn / Chà Bàn, Gia Lai); giai đoạn 1220–1353 thịnh đạt nhất; từ cuối thế kỉ XIV – 1471 suy yếu, sau 1471 thu hẹp và chia thành nhiều tiểu quốc.",
+            "Kinh tế Chăm-pa: nông nghiệp lúa nước kết hợp thủy lợi, khai thác lâm thổ sản quý (trầm hương, long não, sừng tê giác, ngà voi, hồ tiêu), đánh bắt hải sản, thương mại đường biển (Đại Chiêm, Tân Châu) và thủ công nghiệp (gốm Gò Sành, Trường Cửu, Gò Cây Me, dệt, đóng thuyền).",
+            "Văn hóa Chăm-pa: Hin-đu giáo (chủ yếu thờ thần Si-va), Phật giáo, tín ngưỡng phồn thực; chữ Chăm hoàn thiện; kiến trúc đền tháp gạch nung & phù điêu tinh xảo (cụm tháp Dương Long, Pô-na-ga, Pô Klong Ga-rai, phù điêu nữ thần Sa-ra-va-ti); ca múa nhạc (trống, kèn Sa-ra-na, múa Áp-sa-ra, múa lụa, múa quạt).",
+            "Vùng đất Nam Bộ: sau khi Phù Nam sụp đổ (đầu thế kỉ VII), danh nghĩa thuộc Chân Lạp nhưng thực tế triều đình Chân Lạp ở Ăng-co khó quản lí (phải giao cho dòng dõi vua Phù Nam, sau đó bị quân Xiêm tấn công từ cuối thế kỉ XIV).",
+            "Kinh tế – văn hóa Nam Bộ: từ sau thế kỉ X đất đai một phần ngấm mặn, cư dân thưa vắng đến đầu thế kỉ XIV, sau đó lưu dân Việt khẩn hoang lập làng (Mô Xoài, Đồng Nai...); cư dân sống ở vùng đất cao phía tây, làm lúa nước, chăn nuôi, đánh bắt, thủ công, buôn bán nhỏ; giữ truyền thống Phù Nam và giao thoa văn hóa, mang sắc thái bình dân vùng sông nước."
+          ],
+          yccd: [
+            "Nêu được những diễn biến cơ bản về chính trị của Vương quốc Chăm-pa và vùng đất Nam Bộ từ đầu thế kỉ X đến đầu thế kỉ XVI.",
+            "Trình bày được những nét chính về kinh tế, văn hóa của Chăm-pa và vùng đất Nam Bộ giai đoạn này.",
+            "Khai thác lược đồ, hiện vật, tư liệu phụ để rèn năng lực tìm hiểu, nhận thức – tư duy lịch sử và có ý thức bảo vệ di sản văn hóa."
+          ],
+          sideLines: [
+            "Em có biết? (tr. 90): Năm 1305–1306, hôn nhân giữa vua Chế Mân và Công chúa Huyền Trân (hai châu Ô, Lý làm sính lễ theo SGV tr. 181).",
+            "Em có biết? (tr. 92): Chăm-pa là điểm dừng chân của thương nhân, nhà thám hiểm như Mác-cô Pô-lô; kĩ thuật xây gạch nung gắn kết không dùng vữa của người Chăm còn là bí ẩn.",
+            "Hình 3, 4, 5 (tr. 92–93): Bình tì bà men nâu Chăm-pa (thế kỉ XV), Tháp Pô Klong Ga-rai (cuối thế kỉ XIII – đầu thế kỉ XIV), Phù điêu nữ thần Sa-ra-va-ti (thế kỉ XII, Bảo vật quốc gia).",
+            "Em có biết? (tr. 93) & SGV tr. 173–174: Phân biệt 'Lục Chân Lạp' (vùng đất gốc của người Khơ-me) và 'Thủy Chân Lạp' (chủ yếu thuộc khu vực Nam Bộ Việt Nam ngày nay)."
+          ],
+          quizImage: {
+            title: "Đố tranh & Hiện vật tuyến phụ – Bài 18",
+            prompt: "Quan sát Cụm tháp Dương Long (mở đầu chương 7), Tháp Pô Klong Ga-rai (Hình 4), Phù điêu nữ thần Sa-ra-va-ti (Hình 5) và Bình tì bà men nâu (Hình 3). Những di sản này cho thấy điểm nổi bật nào của văn hóa Chăm-pa?",
+            options: [
+              "Trình độ kiến trúc gạch nung, chạm khắc phù điêu tinh xảo và nghệ thuật gốm sứ đặc sắc, gắn bó với đời sống tín ngưỡng – văn hóa lâu đời",
+              "Chỉ phản ánh kĩ thuật đóng thuyền viễn dương của người phương Tây",
+              "Đều được xây dựng bằng bê tông cốt thép hiện đại từ thế kỉ XX",
+              "Không còn bất kì di tích hay hiện vật nào tồn tại đến ngày nay"
+            ],
+            answer: 0,
+            explain: "Các đền tháp gạch nung, phù điêu đá sa thạch và gốm Chăm-pa thể hiện tài nghệ kiến trúc, điêu khắc và thủ công nghiệp độc đáo (SGK tr. 89, 92–93; SGV tr. 176)."
+          },
+          sourcePassage: {
+            title: "Ngữ liệu tổng hợp: Dòng chảy lịch sử – văn hóa Chăm-pa và Nam Bộ",
+            hint: "Đọc đoạn tư liệu tổng hợp (SGK tr. 89–94 & SGV tr. 173–180) để làm các câu hỏi.",
+            paragraphs: [
+              "Năm 988, Vương triều Vi-giay-a ra đời, dời kinh đô về Vi-giay-a (Đồ Bàn / Chà Bàn). Chăm-pa thịnh đạt nhất giai đoạn 1220–1353, sau đó suy yếu từ cuối thế kỉ XIV đến 1471 rồi thu hẹp và chia thành nhiều tiểu quốc.",
+              "Kinh tế Chăm-pa kết hợp nông nghiệp thủy lợi, khai thác lâm thổ sản (trầm hương, long não, ngà voi, hồ tiêu...), đánh bắt hải sản, thương mại biển (Đại Chiêm, Tân Châu) và làm gốm (Gò Sành, Trường Cửu, Gò Cây Me...). Văn hóa nổi bật với Hin-đu giáo (thờ Si-va), Phật giáo, tín ngưỡng phồn thực, đền tháp gạch nung, phù điêu và múa Áp-sa-ra, kèn Sa-ra-na.",
+              "Ở Nam Bộ, sau khi Phù Nam sụp đổ (đầu thế kỉ VII), vùng này danh nghĩa thuộc Chân Lạp nhưng trên thực tế triều đình Ăng-co gặp nhiều khó khăn, ít kiểm soát trực tiếp, nhất là khi bị quân Xiêm tấn công từ cuối thế kỉ XIV.",
+              "Sau thế kỉ X, vùng Nam Bộ có nơi bị ngấm mặn, cư dân thưa vắng đến đầu thế kỉ XIV, rồi có lưu dân Việt vào khẩn hoang lập làng (Mô Xoài, Đồng Nai...); cư dân sống chủ yếu ở vùng đất cao phía tây, làm lúa nước, chăn nuôi, đánh bắt, giữ truyền thống Phù Nam và sắc thái văn hóa bình dân sông nước."
+            ]
+          },
+          sets: [
+            {
+              name: "Đề 1: Nhận biết diễn biến & thành tựu cơ bản (Biết)",
+              questions: [
+                {
+                  id: "b18_1_1",
+                  level: "Biết",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Vương triều Vi-giay-a của Chăm-pa được thành lập vào năm nào và dời kinh đô về đâu?",
+                  options: ["Năm 988, kinh đô ở Vi-giay-a (Đồ Bàn / Chà Bàn)", "Năm 939, kinh đô ở Cổ Loa", "Năm 1010, kinh đô ở Thăng Long", "Năm 1226, kinh đô ở Thiên Trường"],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "Năm 988, Vương triều Vi-giay-a thành lập, chuyển kinh đô về Vi-giay-a (Đồ Bàn hay Chà Bàn, thuộc Gia Lai hiện nay) (SGK tr. 90)."
+                },
+                {
+                  id: "b18_1_2",
+                  level: "Biết",
+                  cap: "Tìm hiểu lịch sử",
+                  q: "Giai đoạn nào được coi là thời kì thịnh đạt nhất của Vương triều Vi-giay-a cũng như của Vương quốc Chăm-pa?",
+                  options: ["Từ năm 1220 đến năm 1353", "Từ năm 988 đến năm 1069", "Từ năm 1471 đến đầu thế kỉ XVI", "Từ đầu thế kỉ VII đến thế kỉ IX"],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "Bảng khái quát tình hình chính trị Chăm-pa (SGK tr. 91) xác định giai đoạn 1220–1353 là thời kì thịnh đạt nhất."
+                },
+                {
+                  id: "b18_1_3",
+                  level: "Biết",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Tôn giáo có vị trí quan trọng nhất ở Vương quốc Chăm-pa từ thế kỉ X đến đầu thế kỉ XVI là gì?",
+                  options: ["Hin-đu giáo (chủ yếu thờ thần Si-va)", "Nho giáo", "Thiên Chúa giáo", "Đạo Cao Đài"],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "SGK tr. 92 nêu rõ thời kì này Hin-đu giáo là tôn giáo có vị trí quan trọng nhất ở Chăm-pa, chủ yếu thờ thần Si-va."
+                },
+                {
+                  id: "b18_1_4",
+                  level: "Biết",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Sau khi Vương quốc Phù Nam sụp đổ (khoảng đầu thế kỉ VII), vùng đất Nam Bộ trên danh nghĩa thuộc quyền cai trị của nước nào?",
+                  options: ["Chân Lạp", "Đại Việt", "Vương quốc Pa-gan", "Su-khô-thay"],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "Sau khi Phù Nam sụp đổ, vùng đất Nam Bộ trên danh nghĩa bị đặt dưới quyền cai trị của nước Chân Lạp (SGK tr. 93)."
+                }
+              ]
+            },
+            {
+              name: "Đề 2: Khai thác tư liệu, hiện vật & tuyến phụ (Hiểu)",
+              questions: [
+                {
+                  id: "b18_2_1",
+                  level: "Hiểu",
+                  cap: "Tìm hiểu lịch sử",
+                  q: "Quan sát Hình 3, 4, 5 (SGK tr. 92–93) và thông tin bài học, những hiện vật này chứng tỏ điều gì về cư dân Chăm-pa?",
+                  options: [
+                    "Kĩ thuật làm gốm, xây tháp gạch nung và chạm khắc phù điêu đạt trình độ cao, phản ánh đời sống tinh thần phong phú",
+                    "Cư dân Chăm-pa chỉ sống du mục và không biết làm nghề thủ công",
+                    "Nghệ thuật điêu khắc Chăm-pa chủ yếu làm bằng kim loại quý hiếm nhập khẩu",
+                    "Các công trình này đều được xây dựng bằng đá cẩm thạch trắng"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "Bình tì bà men nâu, tháp Pô Klong Ga-rai và phù điêu nữ thần Sa-ra-va-ti chứng tỏ thủ công nghiệp, kiến trúc và điêu khắc Chăm-pa rất phát triển (SBT tr. 88)."
+                },
+                {
+                  id: "b18_2_2",
+                  level: "Hiểu",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Trong mục 'Em có biết?' (SGK tr. 93), cách gọi 'Lục Chân Lạp' và 'Thủy Chân Lạp' giúp hiểu điều gì về địa bàn?",
+                  options: [
+                    "Lục Chân Lạp là vùng đất gốc cao của người Khơ-me (Cam-pu-chia), còn Thủy Chân Lạp chủ yếu là khu vực Nam Bộ Việt Nam ngày nay",
+                    "Hai tên gọi này chỉ hai hòn đảo ở ngoài khơi Biển Đông",
+                    "Lục Chân Lạp nằm ở lưu vực sông Hồng, Thủy Chân Lạp nằm ở Tây Bắc",
+                    "Cả hai đều là tên gọi của kinh đô Ăng-co"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "SGV tr. 173–174 giải thích Lục Chân Lạp là vùng đất gốc của người Khơ-me, còn Thủy Chân Lạp chủ yếu thuộc khu vực Nam Bộ Việt Nam ngày nay."
+                },
+                {
+                  id: "b18_2_3",
+                  level: "Hiểu",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Kinh tế vùng đất Nam Bộ từ đầu thế kỉ X đến đầu thế kỉ XVI có điểm gì đáng chú ý so với thời Vương quốc Phù Nam?",
+                  options: [
+                    "Chủ yếu dựa vào lúa nước kết hợp chăn nuôi, đánh bắt, thủ công và buôn bán nhỏ; thương nghiệp không còn phát triển mạnh như thời Phù Nam",
+                    "Thương mại đường biển phát triển rực rỡ hơn cả thời Phù Nam",
+                    "Hoàn toàn không có nghề trồng lúa nước hay đánh bắt thủy hải sản",
+                    "Dân cư tập trung dày đặc ở mọi vùng ngập mặn ngay từ thế kỉ X"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "SGK tr. 94 nêu cư dân tập trung ở vùng đất cao phía tây, làm lúa nước, chăn nuôi, đánh bắt, buôn bán nhỏ và thương nghiệp kém phát triển hơn thời Phù Nam."
+                },
+                {
+                  id: "b18_2_4",
+                  level: "Hiểu",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Theo mục 'Em có biết?' (SGK tr. 92), điều gì ở đền tháp Chăm-pa vẫn còn là bí ẩn khoa học – kĩ thuật?",
+                  options: [
+                    "Cách làm gạch và gắn kết các viên gạch khi xây đền tháp mà không dùng vữa nhưng vẫn bền vững qua hàng nghìn năm",
+                    "Cách vận chuyển đá từ châu Âu sang miền Trung",
+                    "Cách sử dụng điện chiếu sáng bên trong tháp từ thế kỉ X",
+                    "Tất cả các ý trên"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "SGK tr. 92 ghi nhận người Chăm sáng tạo cách làm gạch và gắn kết không dùng vữa, chất liệu kết dính vẫn còn là bí ẩn."
+                }
+              ]
+            },
+            {
+              name: "Đề 3: Lí giải nguyên nhân & so sánh lịch sử (Vận dụng)",
+              questions: [
+                {
+                  id: "b18_3_1",
+                  level: "Vận dụng",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Vì sao trong một thời kì dài, triều đình Chân Lạp ở Ăng-co không thể quản lí và kiểm soát trực tiếp vùng đất Nam Bộ?",
+                  options: [
+                    "Người Khơ-me quen khai thác vùng đất cao, dân số ít khó khai phá vùng đồng bằng trũng ngập nước; lại bận khai khẩn Lục Chân Lạp và đối phó chiến tranh với Chăm-pa, quân Xiêm",
+                    "Vì triều đình Chân Lạp đã chuyển kinh đô sang vùng đất Nam Bộ",
+                    "Vì vùng đất Nam Bộ lúc đó có dân số đông gấp nhiều lần kinh đô Ăng-co",
+                    "Vì Chân Lạp không có bất kì mâu thuẫn hay xung đột nào ở khu vực"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "SBT tr. 88–89 và SGV tr. 174 phân tích rõ trở ngại về điều kiện khai phá đồng bằng trũng, dồn sức ở Lục Chân Lạp và xung đột với Chăm-pa, Xiêm."
+                },
+                {
+                  id: "b18_3_2",
+                  level: "Vận dụng",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "So với giai đoạn từ thế kỉ II đến đầu thế kỉ X (học ở lớp 6), kinh tế Chăm-pa từ thế kỉ X đến đầu thế kỉ XVI có điểm phát triển mới nào?",
+                  options: [
+                    "Kĩ thuật nông nghiệp, thủy lợi được chú trọng hơn; gốm sứ phát triển và xuất khẩu; giữ vai trò đầu mối giao thương, thương mại liên vùng",
+                    "Chỉ còn săn bắt hái lượm, không còn trồng trọt hay buôn bán",
+                    "Đóng cửa hoàn toàn với thương nhân nước ngoài",
+                    "Không có lò gốm hay hải cảng nào được nhắc tới"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "SGV tr. 180 chỉ ra giai đoạn này nông nghiệp – thủy lợi phát triển hơn, nghề gốm có sản phẩm xuất khẩu và thương mại biển sôi động."
+                },
+                {
+                  id: "b18_3_3",
+                  level: "Vận dụng",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Từ sau thế kỉ X, điều kiện tự nhiên ở vùng đất Nam Bộ đã tác động như thế nào đến dân cư và sản xuất?",
+                  options: [
+                    "Một phần đất đai bị ngấm mặn gây khó khăn cho nông nghiệp; suốt từ thế kỉ X đến đầu thế kỉ XIV cư dân thưa vắng, sau mới có lưu dân Việt đến khẩn hoang lập làng",
+                    "Biến toàn bộ Nam Bộ thành sa mạc khô cằn không có nước ngọt",
+                    "Làm dân cư tập trung đông đúc nhất cả nước ngay từ thế kỉ X",
+                    "Xóa bỏ hoàn toàn các xóm làng cũ của cư dân bản địa"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "SGK tr. 94 nêu sau thế kỉ X đất đai một phần ngấm mặn, cư dân thưa vắng đến đầu thế kỉ XIV, sau đó lưu dân Việt vào khẩn hoang lập làng (Mô Xoài, Đồng Nai...)."
+                },
+                {
+                  id: "b18_3_4",
+                  level: "Vận dụng",
+                  cap: "Tìm hiểu lịch sử",
+                  q: "Theo lược đồ Hình 2 (SGK tr. 91) và nội dung bài học, thương cảng nào của Chăm-pa được mở rộng hoặc xây dựng mới trong giai đoạn này?",
+                  options: ["Đại Chiêm (Đà Nẵng), Tân Châu (Gia Lai)", "Vân Đồn (Quảng Ninh), Phố Hiến (Hưng Yên)", "Thăng Long (Hà Nội), Cổ Loa (Hà Nội)", "Hội An (Quảng Nam) thời Nguyễn"],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "SGK tr. 92 nêu mở rộng hải cảng Đại Chiêm (Đà Nẵng) và xây dựng mới như Tân Châu (Gia Lai)."
+                }
+              ]
+            },
+            {
+              name: "Đề 4: Liên kết lịch sử thống nhất & đặc sắc văn hóa (Vận dụng cao)",
+              questions: [
+                {
+                  id: "b18_4_1",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Di sản văn hóa Chăm-pa và cư dân vùng đất Nam Bộ (từ thế kỉ X đến đầu thế kỉ XVI) đóng góp ý nghĩa gì cho lịch sử – văn hóa Việt Nam?",
+                  options: [
+                    "Làm phong phú thêm bức tranh đa dạng trong thống nhất của lịch sử và văn hóa Việt Nam",
+                    "Tạo ra sự tách biệt vĩnh viễn giữa miền Trung, Nam Bộ và phần còn lại của đất nước",
+                    "Thay thế hoàn toàn văn hóa các vùng miền khác",
+                    "Chỉ có giá trị khảo cổ mà không gắn với lịch sử dân tộc"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "SGV tr. 173–174 nhấn mạnh những thành tựu và di sản văn hóa này tạo nên nét đặc sắc trong tính đa dạng thống nhất của lịch sử, văn hóa Việt Nam."
+                },
+                {
+                  id: "b18_4_2",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Vì sao ảnh hưởng của văn minh Ăng-co ở vùng đất Nam Bộ giai đoạn thế kỉ X – đầu thế kỉ XVI không đậm nét?",
+                  options: [
+                    "Vì triều đình Chân Lạp ít kiểm soát trực tiếp vùng đất này, cư dân còn thưa thớt và vẫn duy trì nhiều truyền thống từ thời Phù Nam cùng đời sống bình dân sông nước",
+                    "Vì người dân Nam Bộ không bao giờ tiếp xúc với các nền văn hóa xung quanh",
+                    "Vì Chân Lạp đã sụp đổ từ thế kỉ V",
+                    "Vì vùng Nam Bộ nằm hoàn toàn trên núi cao tách biệt"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "SGK tr. 93–94 và SGV tr. 174 chỉ ra thực tế Chân Lạp khó kiểm soát vùng này, cư dân thưa thớt và giữ truyền thống Phù Nam, văn hóa bình dân sông nước."
+                },
+                {
+                  id: "b18_4_3",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Nhận xét nào đúng khi so sánh Vương quốc Phù Nam (trước thế kỉ VII) với vùng đất Nam Bộ (đầu thế kỉ X – đầu thế kỉ XVI)?",
+                  options: [
+                    "Đều gắn với môi trường sông nước, trồng lúa nước và có truyền thống văn hóa bản địa – giao lưu, nhưng Phù Nam từng là quốc gia phát triển thương mại biển sôi động hơn ở giai đoạn hưng thịnh",
+                    "Hai giai đoạn hoàn toàn giống nhau về quy mô nhà nước và mức độ giao thương biển",
+                    "Vùng đất Nam Bộ giai đoạn thế kỉ X – XVI không có cư dân sinh sống",
+                    "Vương quốc Phù Nam không có thủy lợi hay canh tác nông nghiệp"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "SGV tr. 179–180 so sánh sự kế thừa truyền thống đồng bằng sông nước, lúa nước và sự khác biệt về mức độ phát triển thương mại, quản lí nhà nước."
+                },
+                {
+                  id: "b18_4_4",
+                  level: "Vận dụng cao",
+                  cap: "Nhận thức & tư duy lịch sử",
+                  q: "Qua sự kiện hôn nhân giữa vua Chế Mân và Công chúa Huyền Trân (1305–1306, SGK tr. 90 & SGV tr. 181), yếu tố nào góp phần mở rộng giao lưu vùng miền?",
+                  options: [
+                    "Quan hệ bang giao, hôn nhân hòa hiếu giữa vương triều Chăm-pa và Đại Việt gắn với việc dâng hai châu Ô, Lý làm sính lễ",
+                    "Cuộc viễn chinh bằng đường biển từ châu Âu",
+                    "Sự sáp nhập cưỡng bức toàn bộ lãnh thổ Chăm-pa vào năm 1306",
+                    "Việc đóng cửa mọi tuyến đường bộ Bắc – Nam"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 0,
+                  explain: "SGV tr. 181 nêu cuộc hôn nhân giữa vua Chế Mân và Công chúa Huyền Trân năm 1306 gắn với sính lễ hai châu Ô, Lý, mở rộng giao lưu lịch sử – văn hóa."
+                }
+              ]
+            },
+            {
+              name: "Đề 5: Vận dụng thực tiễn & bảo tồn di sản phía Nam (Vận dụng cao)",
+              questions: [
+                {
+                  id: "b18_5_1",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Khi đến tham quan các di tích tháp Chăm (như tháp Pô Klong Ga-rai, tháp Bà Pô-na-ga, cụm tháp Dương Long), hành động nào thể hiện ý thức bảo vệ di sản?",
+                  options: [
+                    "Không leo trèo, khắc vẽ lên gạch đá; giữ vệ sinh; tìm hiểu lịch sử – kiến trúc và nhắc nhở bạn bè cùng tôn trọng di tích",
+                    "Tự ý bóc tách gạch cổ hoặc phù điêu mang về làm kỉ niệm",
+                    "Xả rác xung quanh chân tháp sau khi chụp ảnh",
+                    "Xem nhẹ giá trị di tích vì cho rằng không liên quan đến mình"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "SGK tr. 94 (câu 3 Vận dụng) và SGV tr. 173 yêu cầu bồi dưỡng ý thức trân trọng, giữ gìn và phát huy giá trị các di sản văn hóa."
+                },
+                {
+                  id: "b18_5_2",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Trong bối cảnh biến đổi khí hậu và xâm nhập mặn ở vùng đồng bằng sông Cửu Long (Nam Bộ) hiện nay, liên hệ với bài học lịch sử Nam Bộ sau thế kỉ X giúp rút ra điều gì?",
+                  options: [
+                    "Thích ứng linh hoạt với điều kiện tự nhiên, chú trọng thủy lợi, giống cây trồng chịu mặn và bảo vệ môi trường sinh thái sông nước",
+                    "Bỏ mặc đất đai bị nhiễm mặn mà không tìm giải pháp canh tác phù hợp",
+                    "Phá bỏ hệ thống kênh mương thủy lợi",
+                    "Chỉ tập trung khai thác ngắn hạn không lo bền vững"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 2,
+                  explain: "Vấn đề đất đai ngấm mặn ở Nam Bộ từ sau thế kỉ X gợi mở bài học về thích ứng tự nhiên, thủy lợi và canh tác bền vững trước xâm nhập mặn hiện nay."
+                },
+                {
+                  id: "b18_5_3",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Nếu viết một đoạn văn ngắn giới thiệu về Cụm tháp Dương Long hoặc Tháp Pô Klong Ga-rai cho bản tin lớp, em nên sắp xếp ý theo trình tự nào?",
+                  options: [
+                    "Tên & vị trí di tích -> Thời điểm/bối cảnh xây dựng -> Nét kiến trúc, điêu khắc đặc sắc -> Giá trị lịch sử, văn hóa & cách bảo vệ",
+                    "Chỉ nêu tên di tích mà không nói vị trí hay giá trị",
+                    "Kể chuyện hư cấu không có căn cứ lịch sử",
+                    "Liệt kê ngẫu nhiên các từ ngữ rời rạc"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 1,
+                  explain: "SGV tr. 181 hướng dẫn bài giới thiệu di tích cần nêu tên, địa điểm, mục đích/thời gian, nét đặc sắc, giá trị và cách bảo vệ, phát huy."
+                },
+                {
+                  id: "b18_5_4",
+                  level: "Vận dụng cao",
+                  cap: "Vận dụng kiến thức, kĩ năng",
+                  q: "Việc trân trọng các giá trị văn hóa bình dân vùng sông nước Nam Bộ và di sản Chăm-pa góp phần xây dựng thái độ nào ở học sinh?",
+                  options: [
+                    "Tôn trọng sự đa dạng văn hóa giữa các dân tộc, vùng miền; sống cởi mở, đoàn kết và tự hào về đất nước thống nhất",
+                    "Phân biệt đối xử giữa cư dân các vùng miền khác nhau",
+                    "Chỉ coi trọng một khía cạnh duy nhất của đời sống",
+                    "Tất cả các ý trên đều sai"
+                  ],
+                  ans: 0,
+                  evidenceIdx: 3,
+                  explain: "SGV tr. 173–174 nhấn mạnh việc tôn trọng và bảo vệ di sản góp phần bồi dưỡng tinh thần đoàn kết, trân trọng sự đa dạng văn hóa Việt Nam."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    let state = loadState();
+    let currentLessonId = state.currentLessonId || DATA.lessons[0].id;
+    let currentMode = state.currentMode || "info"; // 'info' | 'set0'..'set4' | 'exam'
+    let currentSetIdx = state.currentSetIdx || 0;
+    let shuffledSets = {}; // key: `${lessonId}_set${idx}` -> array of shuffled questions
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        currentLessonId: DATA.lessons[0].id,
+        currentMode: "info",
+        currentSetIdx: 0,
+        answers: {},
+        submitted: {},
+        imageAnswered: {}
+      };
+    }
+
+    function saveState() {
+      state.currentLessonId = currentLessonId;
+      state.currentMode = currentMode;
+      state.currentSetIdx = currentSetIdx;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function resetAllProgress() {
+      if (!confirm("Bạn có chắc muốn xóa toàn bộ tiến độ và bài làm đã lưu?")) return;
+      state = {
+        currentLessonId: DATA.lessons[0].id,
+        currentMode: "info",
+        currentSetIdx: 0,
+        answers: {},
+        submitted: {},
+        imageAnswered: {}
+      };
+      shuffledSets = {};
+      saveState();
+      render();
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function isFixedOption(text) {
+      return FIXED_END_PATTERNS.some((rx) => rx.test(text.trim()));
+    }
+
+    function buildShuffledQuestion(qObj) {
+      const indexed = qObj.options.map((text, idx) => ({ text, idx }));
+      const fixed = indexed.filter((item) => isFixedOption(item.text));
+      const movable = shuffleArray(indexed.filter((item) => !isFixedOption(item.text)));
+      const combined = movable.concat(fixed);
+      const newAns = combined.findIndex((item) => item.idx === qObj.ans);
+      return {
+        ...qObj,
+        shuffledOptions: combined.map((item) => item.text),
+        shuffledAns: newAns
+      };
+    }
+
+    function getQuestionsForView(lesson, mode, setIdx) {
+      const key = `${lesson.id}_${mode === "exam" ? "exam" : "set" + setIdx}`;
+      if (!shuffledSets[key]) {
+        let rawList = [];
+        if (mode === "exam") {
+          // Đề tổng hợp bấm giờ (thang 10): lấy 1 câu tiêu biểu từ mỗi đề (5 câu) hoặc toàn bộ 20 câu
+          rawList = lesson.sets.flatMap((s) => s.questions);
+        } else {
+          rawList = lesson.sets[setIdx].questions;
+        }
+        shuffledSets[key] = shuffleArray(rawList).map(buildShuffledQuestion);
+      }
+      return shuffledSets[key];
+    }
+
+    function reshuffleCurrentView() {
+      const lesson = getCurrentLesson();
+      const key = `${lesson.id}_${currentMode === "exam" ? "exam" : "set" + currentSetIdx}`;
+      const list = getQuestionsForView(lesson, currentMode, currentSetIdx);
+      list.forEach((q) => {
+        delete state.answers[q.id];
+      });
+      delete state.submitted[key];
+      delete shuffledSets[key];
+      saveState();
+      render();
+    }
+
+    function getCurrentLesson() {
+      return DATA.lessons.find((l) => l.id === currentLessonId) || DATA.lessons[0];
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("lessonTabs");
+      tabsEl.innerHTML = DATA.lessons.map((l) => {
+        const active = l.id === currentLessonId ? "active" : "";
+        return `<button class="tab-btn ${active}" onclick="selectLesson('${l.id}')">${l.chapter} · ${l.name.split(":")[0]}</button>`;
+      }).join("");
+    }
+
+    function selectLesson(id) {
+      currentLessonId = id;
+      saveState();
+      render();
+    }
+
+    function setMode(mode, setIdx = 0) {
+      currentMode = mode;
+      currentSetIdx = setIdx;
+      saveState();
+      render();
+    }
+
+    function selectOption(qId, optIdx, viewKey) {
+      if (state.submitted[viewKey]) return;
+      state.answers[qId] = optIdx;
+      saveState();
+      render();
+    }
+
+    function selectImageOption(lessonId, optIdx) {
+      state.imageAnswered[lessonId] = optIdx;
+      saveState();
+      render();
+    }
+
+    function submitCurrentView(viewKey, questions) {
+      const missing = [];
+      questions.forEach((q, i) => {
+        if (state.answers[q.id] === undefined) missing.push(i + 1);
+      });
+
+      if (missing.length > 0 && !state.warnedOnce?.[viewKey]) {
+        state.warnedOnce = state.warnedOnce || {};
+        state.warnedOnce[viewKey] = true;
+        saveState();
+        render(missing);
+        const firstUnans = document.getElementById(`qcard_${questions[missing[0] - 1].id}`);
+        if (firstUnans) firstUnans.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      state.submitted[viewKey] = true;
+      if (state.warnedOnce) delete state.warnedOnce[viewKey];
+      saveState();
+      render();
+      const resEl = document.getElementById("resultSummary");
+      if (resEl) resEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function render() {
+      renderTabs();
+      const lesson = getCurrentLesson();
+      const app = document.getElementById("appContent");
+
+      const doneSetsCount = lesson.sets.filter((_, idx) => state.submitted[`${lesson.id}_set${idx}`]).length;
+
+      let modesHtml = `
+        <button class="mode-btn ${currentMode === "info" ? "active" : ""}" onclick="setMode('info')">1. Ý chính &amp; Đố tranh</button>
+      `;
+      lesson.sets.forEach((s, idx) => {
+        const isAct = currentMode === "set" && currentSetIdx === idx;
+        modesHtml += `<button class="mode-btn ${isAct ? "active" : ""}" onclick="setMode('set', ${idx})">Đề ${idx + 1}</button>`;
+      });
+      modesHtml += `<button class="mode-btn ${currentMode === "exam" ? "active" : ""}" onclick="setMode('exam')">Đề tổng hợp (Thang 10)</button>`;
+
+      let panelHtml = "";
+      if (currentMode === "info") {
+        const imgAns = state.imageAnswered[lesson.id];
+        const imgRight = imgAns === lesson.quizImage.answer;
+        panelHtml = `
+          <div class="panel">
+            <h3 style="margin:0 0 8px;color:var(--brand);">Nội dung cốt lõi &amp; Yêu cầu cần đạt</h3>
+            <div class="info-grid">
+              <div class="info-box">
+                <h4>Kiến thức cốt lõi</h4>
+                <ul>${lesson.corePoints.map((p) => `<li>${p}</li>`).join("")}</ul>
+              </div>
+              <div class="info-box">
+                <h4>Yêu cầu cần đạt &amp; Năng lực</h4>
+                <ul>${lesson.yccd.map((y) => `<li>${y}</li>`).join("")}</ul>
+              </div>
+            </div>
+
+            <div class="info-box" style="margin-top:12px;">
+              <h4>Tư liệu – Tuyến phụ &amp; Mở rộng</h4>
+              <ul>${lesson.sideLines.map((s) => `<li>${s}</li>`).join("")}</ul>
+            </div>
+
+            <div class="source-card" style="margin-top:14px;">
+              <h3>${lesson.quizImage.title}</h3>
+              <div class="source-text"><p>${lesson.quizImage.prompt}</p></div>
+              <div class="opt-list">
+                ${lesson.quizImage.options.map((op, i) => {
+                  let cls = "opt-item";
+                  if (imgAns !== undefined) {
+                    if (i === lesson.quizImage.answer) cls += " correct";
+                    else if (i === imgAns) cls += " wrong";
+                  }
+                  return `
+                    <label class="${cls}" onclick="selectImageOption('${lesson.id}', ${i})">
+                      <input type="radio" name="img_${lesson.id}" ${imgAns === i ? "checked" : ""} />
+                      <span><strong>${String.fromCharCode(65 + i)}.</strong> ${op}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+              ${imgAns !== undefined ? `
+                <div class="feedback show ${imgRight ? "ok" : "bad"}">
+                  ${imgRight ? "✓ Chính xác!" : "× Chưa đúng."} ${lesson.quizImage.explain}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      } else {
+        const viewKey = `${lesson.id}_${currentMode === "exam" ? "exam" : "set" + currentSetIdx}`;
+        const questions = getQuestionsForView(lesson, currentMode, currentSetIdx);
+        const isSubmitted = !!state.submitted[viewKey];
+        const setLabel = currentMode === "exam"
+          ? "Đề tổng hợp chương/bài (20 câu · Thang điểm 10)"
+          : lesson.sets[currentSetIdx].name;
+
+        const answeredCount = questions.filter((q) => state.answers[q.id] !== undefined).length;
+        const unansweredList = [];
+        questions.forEach((q, i) => {
+          if (state.answers[q.id] === undefined) unansweredList.push(i + 1);
+        });
+
+        let correctCount = 0;
+        if (isSubmitted) {
+          questions.forEach((q) => {
+            if (state.answers[q.id] === q.shuffledAns) correctCount++;
+          });
+        }
+        const score10 = ((correctCount / questions.length) * 10).toFixed(1).replace(".", ",");
+
+        const evidenceSet = new Set();
+        if (isSubmitted) {
+          questions.forEach((q) => {
+            if (state.answers[q.id] === q.shuffledAns && typeof q.evidenceIdx === "number") {
+              evidenceSet.add(q.evidenceIdx);
+            }
+          });
+        }
+
+        panelHtml = `
+          <div class="panel">
+            <div class="action-bar">
+              <div>
+                <div style="font-weight:700;color:var(--brand);font-size:16px;">${setLabel}</div>
+                <div style="font-size:13px;color:var(--muted);">Đã làm: ${answeredCount}/${questions.length} câu · Tự động lưu từng câu</div>
+              </div>
+              <button class="btn btn-warn" onclick="reshuffleCurrentView()">↻ Làm lại &amp; Đảo câu hỏi</button>
+            </div>
+
+            ${unansweredList.length > 0 && !isSubmitted ? `
+              <div class="alert-box alert-warn">
+                Còn ${unansweredList.length} câu chưa làm (câu số: ${unansweredList.join(", ")}). Bạn có thể làm tiếp hoặc bấm Nộp bài để chấm điểm.
+              </div>
+            ` : ""}
+
+            <div class="source-card">
+              <h3>${lesson.sourcePassage.title}</h3>
+              <div class="source-hint">${lesson.sourcePassage.hint}</div>
+              <div class="source-text">
+                ${lesson.sourcePassage.paragraphs.map((para, idx) => {
+                  const hl = isSubmitted && evidenceSet.has(idx) ? "highlight-evidence" : "";
+                  return `<p class="${hl}">${para}</p>`;
+                }).join("")}
+              </div>
+            </div>
+
+            ${questions.map((q, qIdx) => {
+              const userChoice = state.answers[q.id];
+              const isUnans = isSubmitted && userChoice === undefined;
+              const isCorrect = isSubmitted && userChoice === q.shuffledAns;
+
+              return `
+                <div class="q-card ${isUnans ? "unanswered" : ""}" id="qcard_${q.id}">
+                  <div class="q-meta">
+                    <span class="tag-lvl">Câu ${qIdx + 1} · ${q.level}</span>
+                    <span class="tag-cap">${q.cap}</span>
+                  </div>
+                  <div class="q-text">${q.q}</div>
+                  <div class="opt-list">
+                    ${q.shuffledOptions.map((optText, oIdx) => {
+                      let cls = "opt-item";
+                      if (isSubmitted) {
+                        if (oIdx === q.shuffledAns) cls += " correct";
+                        else if (oIdx === userChoice) cls += " wrong";
+                      }
+                      return `
+                        <label class="${cls}" onclick="selectOption('${q.id}', ${oIdx}, '${viewKey}')">
+                          <input type="radio" name="${q.id}" ${userChoice === oIdx ? "checked" : ""} ${isSubmitted ? "disabled" : ""} />
+                          <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${optText}</span>
+                        </label>
+                      `;
+                    }).join("")}
+                  </div>
+                  ${isSubmitted ? `
+                    <div class="feedback show ${isCorrect ? "ok" : "bad"}">
+                      ${isUnans
+                        ? `⚠ Câu chưa làm. Đáp án đúng là <strong>${String.fromCharCode(65 + q.shuffledAns)}</strong>. `
+                        : (isCorrect
+                          ? "✓ Đúng! "
+                          : `× Chưa đúng (bạn chọn ${String.fromCharCode(65 + userChoice)}, đáp án đúng là <strong>${String.fromCharCode(65 + q.shuffledAns)}</strong>). `)}
+                      ${q.explain}
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+
+            ${isSubmitted ? `
+              <div class="result-box" id="resultSummary">
+                <div>Kết quả bài làm</div>
+                <div class="score-big">Điểm: ${score10} / 10 (${correctCount}/${questions.length} câu đúng)</div>
+                <div style="font-size:13.5px;color:var(--muted);margin-top:4px;">
+                  Các đoạn căn cứ liên quan trong ngữ liệu đã được đánh dấu nổi bật ở trên. Bấm "Làm lại &amp; Đảo câu hỏi" để luyện tập lại.
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="bottom-actions">
+              <button class="btn" onclick="reshuffleCurrentView()">↻ Làm lại</button>
+              <button class="btn btn-primary" onclick="submitCurrentView('${viewKey}', getQuestionsForView(getCurrentLesson(), currentMode, currentSetIdx))">
+                ${isSubmitted ? "Đã nộp bài (Xem lại kết quả)" : "Nộp bài & Chấm điểm"}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      app.innerHTML = `
+        <section class="lesson-card">
+          <div class="lesson-head">
+            <div>
+              <span class="badge">${lesson.chapter}</span>
+              <span class="badge">${lesson.pageRef}</span>
+              <span class="badge">Hoàn thành: ${doneSetsCount}/5 đề</span>
+              <h2 class="lesson-title" style="margin-top:6px;">${lesson.name}</h2>
+            </div>
+          </div>
+          <div class="pill-row">${modesHtml}</div>
+          ${panelHtml}
+        </section>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
