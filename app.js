@@ -130,15 +130,17 @@ function renderHome() {
       <button class="pill-btn" onclick="openPictureQuiz('${currentTab}', '${lesson.id}')">Đố tranh</button>
     `;
 
-    lesson.quizzes.forEach((q, idx) => {
-      const k = `${lesson.id}_${q.id}`;
-      const qState = state.quizzes[k];
-      let cls = "pill-btn";
-      let label = `Đề ${idx + 1}`;
-      if (qState && qState.completed) { cls += " done"; label += " ✓"; }
-      else if (qState && Object.keys(qState.answers || {}).length > 0) { cls += " in-progress"; label += " (dở)"; }
-      pillsHtml += `<button class="${cls}" onclick="openQuiz('${currentTab}', '${lesson.id}', '${q.id}')">${label}</button>`;
-    });
+    if (Array.isArray(lesson.quizzes)) {
+      lesson.quizzes.forEach((q, idx) => {
+        const k = `${lesson.id}_${q.id}`;
+        const qState = state.quizzes[k];
+        let cls = "pill-btn";
+        let label = `Đề ${idx + 1}`;
+        if (qState && qState.completed) { cls += " done"; label += " ✓"; }
+        else if (qState && Object.keys(qState.answers || {}).length > 0) { cls += " in-progress"; label += " (dở)"; }
+        pillsHtml += `<button class="${cls}" onclick="openQuiz('${currentTab}', '${lesson.id}', '${q.id}')">${label}</button>`;
+      });
+    }
 
     card.innerHTML = `
       <div class="lesson-head">
