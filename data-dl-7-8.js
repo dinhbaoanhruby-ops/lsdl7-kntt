@@ -56,6 +56,18 @@ CURRICULUM.diali.push(
       {
         id: "dl7-de-1",
         title: "Đề 1: Bản đồ chính trị & Biết – Hiểu",
+        quizzes: [
+     passageTitle: "Tư liệu nhanh – Bản đồ chính trị & 6 khu vực châu Á",
+        sentences: [
+          "Châu Á có 49 quốc gia và vùng lãnh thổ, chia thành 6 khu vực; phần nhiều là các nước đang phát triển.",
+          "Trung Á là khu vực duy nhất không tiếp giáp với đại dương, nằm sâu trong nội địa nên khí hậu ôn đới lục địa khô.",
+          "Đông Nam Á gồm phần đất liền có khí hậu nhiệt đới gió mùa và phần hải đảo có khí hậu xích đạo nóng ẩm."
+        ],
+        questions: [
+          // ... giữ nguyên câu hỏi bên trong ...
+        ]
+      }
+    ]
         questions: [
           {
             type: "mcq",
@@ -104,6 +116,12 @@ CURRICULUM.diali.push(
       {
         id: "dl7-de-2",
         title: "Đề 2: Khoáng sản, sông ngòi & đối chiếu khu vực",
+        passageTitle: "Tư liệu nhanh – Bản đồ chính trị & 6 khu vực châu Á",
+        sentences: [
+          "Châu Á có 49 quốc gia và vùng lãnh thổ, chia thành 6 khu vực; phần nhiều là các nước đang phát triển.",
+          "Trung Á là khu vực duy nhất không tiếp giáp với đại dương, nằm sâu trong nội địa nên khí hậu ôn đới lục địa khô.",
+          "Đông Nam Á gồm phần đất liền có khí hậu nhiệt đới gió mùa và phần hải đảo có khí hậu xích đạo nóng ẩm."
+        ],
         questions: [
           {
             type: "tf",
@@ -144,6 +162,12 @@ CURRICULUM.diali.push(
       {
         id: "dl7-de-3",
         title: "Đề 3: Vận dụng & liên kết kiến thức",
+        passageTitle: "Tư liệu nhanh – Bản đồ chính trị & 6 khu vực châu Á",
+        sentences: [
+          "Châu Á có 49 quốc gia và vùng lãnh thổ, chia thành 6 khu vực; phần nhiều là các nước đang phát triển.",
+          "Trung Á là khu vực duy nhất không tiếp giáp với đại dương, nằm sâu trong nội địa nên khí hậu ôn đới lục địa khô.",
+          "Đông Nam Á gồm phần đất liền có khí hậu nhiệt đới gió mùa và phần hải đảo có khí hậu xích đạo nóng ẩm."
+        ],
         questions: [
           {
             type: "tf",
@@ -213,6 +237,12 @@ CURRICULUM.diali.push(
       {
         id: "dl8-de-1",
         title: "Đề 1: Đọc tư liệu & Vận dụng thực hành",
+        passageTitle: "Tư liệu nhanh – Bản đồ chính trị & 6 khu vực châu Á",
+        sentences: [
+          "Châu Á có 49 quốc gia và vùng lãnh thổ, chia thành 6 khu vực; phần nhiều là các nước đang phát triển.",
+          "Trung Á là khu vực duy nhất không tiếp giáp với đại dương, nằm sâu trong nội địa nên khí hậu ôn đới lục địa khô.",
+          "Đông Nam Á gồm phần đất liền có khí hậu nhiệt đới gió mùa và phần hải đảo có khí hậu xích đạo nóng ẩm."
+        ],
         questions: [
           {
             type: "mcq",
