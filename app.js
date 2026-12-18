@@ -317,11 +317,12 @@ function renderQuizScreen(subject, storeKey) {
   }).join("");
 
   const readingBox = document.getElementById("reading-box");
+  const sentences = Array.isArray(activeQuiz.sentences) ? activeQuiz.sentences : [];
   readingBox.innerHTML = `
-    <h3>${activeQuiz.passageTitle}</h3>
+    <h3>${activeQuiz.passageTitle || activeQuiz.title || "Tư liệu"}</h3>
     <div class="reading-sub">Đọc kỹ đoạn văn rồi trả lời ${activeQuiz.questions.length} câu bên dưới. Câu căn cứ sẽ tô tím khi làm đúng.</div>
     <div class="reading-text">
-      ${activeQuiz.sentences.map((s, idx) => `<span class="evidence-sent" id="ev-sent-${idx}">${s} </span>`).join("")}
+      ${sentences.map((s, idx) => `<span class="evidence-sent" id="ev-sent-${idx}">${s} </span>`).join("")}
     </div>
   `;
 
