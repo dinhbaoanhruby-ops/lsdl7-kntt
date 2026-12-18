@@ -52,7 +52,7 @@ CURRICULUM.diali.push(
         explain: "Rừng ở Đông Nam Á chủ yếu là rừng mưa nhiệt đới (SGK trang 125)."
       }
     ],
-    tests: [
+    quizzes: [
       {
         id: "dl7-de-1",
         title: "Đề 1: Bản đồ chính trị & Biết – Hiểu",
@@ -209,7 +209,7 @@ CURRICULUM.diali.push(
         explain: "Xin-ga-po tận dụng vị trí hàng hải để phát triển dịch vụ và tài chính (SGV trang 244)."
       }
     ],
-    tests: [
+    quizzes: [
       {
         id: "dl8-de-1",
         title: "Đề 1: Đọc tư liệu & Vận dụng thực hành",
