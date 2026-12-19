@@ -3,7 +3,6 @@
 CURRICULUM.diali.push(
   // ==================== ĐỊA LÍ BÀI 13 ====================
   {
-    {
       id: "dl-13",
       code: "Bài 13",
       title: "Vị trí địa lí, phạm vi châu Mỹ. Sự phát kiến ra châu Mỹ",
