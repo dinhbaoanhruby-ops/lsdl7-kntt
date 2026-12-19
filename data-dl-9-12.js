@@ -1,5 +1,3 @@
-// File: data-dl-9-12.js
-// Nạp sau data-dl-7-8.js và trước app.js trong index.html
 CURRICULUM.diali.push(
   // ==================== ĐỊA LÍ BÀI 9 ====================
   {
