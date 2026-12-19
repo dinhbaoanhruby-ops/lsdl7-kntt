@@ -4390,9 +4390,8 @@ CURRICULUM.diali.push(
               ],
               answer: 0,
               explain: "Kiểm tra cú pháp, tính duy nhất của id và chỉ số tham chiếu giúp trang chạy ổn định."
-           }
-        ]
-      }
-    ]
-  }
-);
+         }
+          ]
+        }
+      ]
+    }
