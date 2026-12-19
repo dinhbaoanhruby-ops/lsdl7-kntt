@@ -1776,3 +1776,4 @@ CURRICULUM.diali.push(
       }
     ]
   }
+);
