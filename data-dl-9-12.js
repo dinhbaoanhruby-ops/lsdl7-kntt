@@ -1363,3 +1363,417 @@ CURRICULUM.diali.push(
     ]
   }
 );
+
+// ==================== ĐỊA LÍ BÀI 12 ====================
+  {
+    id: "dl12",
+    chapter: "Chương 3. Châu Phi",
+    code: "Bài 12",
+    title: "Cộng hòa Nam Phi",
+    pages: "Sách trang 141–145",
+    summary: {
+      overview: "Cộng hòa Nam Phi nằm ở cực nam châu Phi, có nền kinh tế phát triển nhất châu lục nhờ tài nguyên khoáng sản phong phú (vàng, kim cương, than đá, platin...), công nghiệp khai khoáng – chế biến hiện đại và vị trí chiến lược giữa Đại Tây Dương và Ấn Độ Dương. Lịch sử hiện đại gắn liền với cuộc đấu tranh chống chế độ phân biệt chủng tộc A-pác-thai.",
+      facts: [
+        { num: "Cực nam", desc: "Vị trí địa lí giáp cả Đại Tây Dương và Ấn Độ Dương." },
+        { num: "A-pác-thai", desc: "Chế độ phân biệt chủng tộc bị xóa bỏ năm 1993." },
+        { num: "Nen-xơn Man-đê-la", desc: "Tổng thống da đen đầu tiên của Cộng hòa Nam Phi (1994)." },
+        { num: "Kinh tế số 1", desc: "Quốc gia có trình độ phát triển kinh tế hàng đầu châu Phi." }
+      ],
+      sections: [
+        {
+          heading: "1. Khái quát tự nhiên & lịch sử – xã hội",
+          bullets: [
+            "Vị trí: Nằm ở cực nam châu Phi, tiếp giáp Đại Tây Dương và Ấn Độ Dương; án ngữ tuyến đường biển quanh mũi Hảo Vọng.",
+            "Địa hình & khí hậu: Chủ yếu là sơn nguyên và đồng bằng ven biển hẹp; khí hậu nhiệt đới khô ở tây bắc, cận nhiệt đới ở cực nam.",
+            "Xã hội: Nhiều tộc người (da đen chiếm đa số). Năm 1993 xóa bỏ chế độ phân biệt chủng tộc A-pác-thai; năm 1994 Nen-xơn Man-đê-la trở thành tổng thống."
+          ],
+          caption: "Bản đồ tự nhiên & xã hội Cộng hòa Nam Phi (SGK trang 141–143)"
+        },
+        {
+          heading: "2. Đặc điểm kinh tế nổi bật",
+          bullets: [
+            "Nền kinh tế phát triển nhất châu Phi, cơ cấu đa dạng (công nghiệp, dịch vụ chiếm tỉ trọng cao).",
+            "Công nghiệp: Thế mạnh là khai khoáng (vàng, kim cương, than đá, sắt, đồng, platin) và chế biến khoáng sản, luyện kim, cơ khí.",
+            "Nông nghiệp & dịch vụ: Trồng nho, cam, chanh, mía, ngô; chăn nuôi cừu, bò; du lịch và vận tải biển phát triển mạnh."
+          ],
+          caption: "Kinh tế Cộng hòa Nam Phi (SGK trang 143–145)"
+        }
+      ]
+    },
+    photoQuiz: [
+      {
+        image: "img/b12-cape-town.jpg",
+        caption: "SGK – Thành phố Kếp-tao (Cape Town), Cộng hòa Nam Phi",
+        answer: "Đô thị và cảng biển quan trọng ở cực nam châu Phi, phát triển mạnh du lịch và giao thương.",
+        explain: "Nằm gần mũi Hảo Vọng, giao điểm giữa Đại Tây Dương và Ấn Độ Dương."
+      }
+    ],
+    quizzes: [
+      {
+        id: "de1",
+        title: "Đề 1: Vị trí địa lí, tự nhiên & lịch sử – xã hội",
+        passageTitle: "Tư liệu nhanh – Cộng hòa Nam Phi",
+        sentences: [
+          "Cộng hòa Nam Phi nằm ở cực nam châu Phi, tiếp giáp Đại Tây Dương ở phía tây và Ấn Độ Dương ở phía đông, nam.",
+          "Khí hậu có sự phân hóa từ nhiệt đới khô ở tây bắc sang cận nhiệt đới ở phía nam; địa hình chủ yếu là sơn nguyên.",
+          "Năm 1993, chế độ phân biệt chủng tộc A-pác-thai chính thức bị xóa bỏ; năm 1994, Nen-xơn Man-đê-la trở thành tổng thống da đen đầu tiên."
+        ],
+        questions: [
+          {
+            type: "mcq", diff: "Dễ", evidenceIdx: 0,
+            prompt: "Cộng hòa Nam Phi nằm ở khu vực nào của châu Phi?",
+            options: ["Cực nam châu Phi", "Bắc Phi", "Trung Phi", "Đông Bắc Phi"],
+            answer: 0,
+            explain: "Nam Phi là quốc gia nằm ở phần cực nam của lục địa châu Phi."
+          },
+          {
+            type: "mcq", diff: "Dễ", evidenceIdx: 0,
+            prompt: "Hai đại dương tiếp giáp với Cộng hòa Nam Phi là:",
+            options: [
+              "Đại Tây Dương và Ấn Độ Dương",
+              "Thái Bình Dương và Đại Tây Dương",
+              "Ấn Độ Dương và Bắc Băng Dương",
+              "Thái Bình Dương và Ấn Độ Dương"
+            ],
+            answer: 0,
+            explain: "Phía tây giáp Đại Tây Dương, phía đông và nam giáp Ấn Độ Dương."
+          },
+          {
+            type: "mcq", diff: "Dễ", evidenceIdx: 2,
+            prompt: "Chế độ phân biệt chủng tộc từng tồn tại lâu dài ở Cộng hòa Nam Phi có tên là gì?",
+            options: ["A-pác-thai", "Phát-xít", "Phong kiến", "Chiếm hữu nô lệ"],
+            answer: 0,
+            explain: "Chế độ A-pác-thai phân biệt đối xử khắc nghiệt với người da đen và người da màu."
+          },
+          {
+            type: "mcq", diff: "Dễ", evidenceIdx: 2,
+            prompt: "Chế độ phân biệt chủng tộc A-pác-thai ở Cộng hòa Nam Phi chính thức bị xóa bỏ vào năm nào?",
+            options: ["1993", "1945", "1975", "2000"],
+            answer: 0,
+            explain: "Năm 1993 đánh dấu thắng lợi lịch sử của phong trào đấu tranh chống A-pác-thai."
+          },
+          {
+            type: "mcq", diff: "Dễ", evidenceIdx: 2,
+            prompt: "Ai là vị tổng thống da đen đầu tiên của Cộng hòa Nam Phi (đắc cử năm 1994)?",
+            options: ["Nen-xơn Man-đê-la", "G. Oa-sinh-tơn", "A. Lin-côn", "M. Gan-đi"],
+            answer: 0,
+            explain: "Nen-xơn Man-đê-la là biểu tượng đấu tranh cho bình đẳng và hòa giải dân tộc."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 0,
+            prompt: "Vị trí nằm gần mũi Hảo Vọng mang lại lợi thế chiến lược nào cho Cộng hòa Nam Phi?",
+            options: [
+              "Án ngữ tuyến đường biển quốc tế quan trọng nối Đại Tây Dương và Ấn Độ Dương",
+              "Có đường biên giới đất liền dài với châu Âu",
+              "Nằm ngay trên đường Xích đạo quanh năm mưa nhiều",
+              "Hoàn toàn tránh được gió biển"
+            ],
+            answer: 0,
+            explain: "Rất nhiều tàu biển lớn vẫn đi qua tuyến đường mũi Hảo Vọng."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 1,
+            prompt: "Dạng địa hình chủ yếu của Cộng hòa Nam Phi là:",
+            options: [
+              "Sơn nguyên và cao nguyên xen dải đồng bằng ven biển hẹp",
+              "Đồng bằng phù sa rộng lớn chiếm toàn bộ diện tích",
+              "Các đảo núi lửa nối tiếp nhau",
+              "Thung lũng băng hà sâu"
+            ],
+            answer: 0,
+            explain: "Địa hình phần lớn là sơn nguyên cao, dốc ra phía bờ biển."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 1,
+            prompt: "Khí hậu ở phần cực nam Cộng hòa Nam Phi (quanh thành phố Kếp-tao) thuộc kiểu nào?",
+            options: [
+              "Cận nhiệt đới (mùa hạ nóng khô, mùa đông ấm có mưa)",
+              "Xích đạo ẩm quanh năm",
+              "Hàn đới băng giá",
+              "Ôn đới lục địa có tuyết dày 6 tháng"
+            ],
+            answer: 0,
+            explain: "Khí hậu cận nhiệt Địa Trung Hải thuận lợi trồng nho, cam, chanh và du lịch."
+          },
+          {
+            type: "mcq", diff: "Khó", evidenceIdx: 2,
+            prompt: "Việc xóa bỏ chế độ A-pác-thai năm 1993 có ý nghĩa lớn nhất là gì đối với sự phát triển của Nam Phi?",
+            options: [
+              "Giải phóng nguồn lực xã hội, thúc đẩy bình đẳng và mở rộng hội nhập kinh tế quốc tế",
+              "Làm ngừng hoàn toàn hoạt động khai khoáng",
+              "Khiến tất cả người dân rời bỏ thành phố",
+              "Thu hẹp thị trường xuất khẩu"
+            ],
+            answer: 0,
+            explain: "Sau năm 1993, Nam Phi được gỡ bỏ cấm vận và phát triển mạnh thương mại quốc tế."
+          },
+          {
+            type: "mcq", diff: "Khó", evidenceIdx: 1,
+            prompt: "Vì sao lượng mưa ở phía tây bắc Cộng hòa Nam Phi thấp hơn hẳn so với phía đông nam?",
+            options: [
+              "Phía tây bắc chịu ảnh hưởng dòng biển lạnh và gần hoang mạc; phía đông nam đón gió ẩm từ Ấn Độ Dương",
+              "Phía tây bắc nằm gần cực Nam hơn",
+              "Phía đông nam hoàn toàn là hoang mạc cát",
+              "Không có sự khác biệt nào về khí hậu giữa hai vùng"
+            ],
+            answer: 0,
+            explain: "Dòng biển lạnh Ben-ghê-la ở phía tây và gió ẩm từ Ấn Độ Dương ở phía đông tạo ra sự phân hóa rõ rệt."
+          }
+        ]
+      },
+      {
+        id: "de2",
+        title: "Đề 2: Đặc điểm kinh tế, công nghiệp & nông nghiệp",
+        passageTitle: "Tư liệu nhanh – Kinh tế Cộng hòa Nam Phi",
+        sentences: [
+          "Cộng hòa Nam Phi là quốc gia có nền kinh tế phát triển nhất châu Phi, cơ cấu kinh tế đa dạng.",
+          "Công nghiệp khai khoáng giữ vai trò trụ cột với trữ lượng lớn về vàng, kim cương, than đá, sắt, đồng và platin.",
+          "Nông nghiệp phát triển các loại cây ăn quả cận nhiệt (nho, cam, chanh), cây công nghiệp (mía) và chăn nuôi cừu, bò."
+        ],
+        questions: [
+          {
+            type: "mcq", diff: "Dễ", evidenceIdx: 0,
+            prompt: "So với các nước khác trong châu lục, vị thế kinh tế của Cộng hòa Nam Phi là:",
+            options: [
+              "Quốc gia có nền kinh tế phát triển nhất châu Phi",
+              "Quốc gia kém phát triển nhất châu Phi",
+              "Hoàn toàn không có ngành công nghiệp",
+              "Chỉ phụ thuộc vào du lịch nội địa"
+            ],
+            answer: 0,
+            explain: "Nam Phi có quy mô kinh tế, hạ tầng và công nghiệp hàng đầu châu Phi."
+          },
+          {
+            type: "mcq", diff: "Dễ", evidenceIdx: 1,
+            prompt: "Ngành công nghiệp trụ cột truyền thống của Cộng hòa Nam Phi là:",
+            options: [
+              "Công nghiệp khai khoáng (vàng, kim cương, than đá, platin...)",
+              "Đóng tàu phá băng Bắc Cực",
+              "Khai thác gỗ rừng lá kim",
+              "Chế biến rong biển vùng cực"
+            ],
+            answer: 0,
+            explain: "Nam Phi là một trong những nước đứng đầu thế giới về khai thác nhiều khoáng sản quý."
+          },
+          {
+            type: "mcq", diff: "Dễ", evidenceIdx: 2,
+            prompt: "Các loại cây ăn quả cận nhiệt nổi tiếng được trồng nhiều ở cực nam Cộng hòa Nam Phi là:",
+            options: ["Nho, cam, chanh", "Sầu riêng, chôm chôm", "Vải, nhãn, thanh long", "Cọ dầu, ca cao"],
+            answer: 0,
+            explain: "Khí hậu cận nhiệt Địa Trung Hải rất phù hợp cho nho, cam, chanh và sản xuất rượu vang."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 1,
+            prompt: "Vì sao Cộng hòa Nam Phi có điều kiện thuận lợi để phát triển công nghiệp luyện kim và chế tạo máy?",
+            options: [
+              "Nhờ nguồn khoáng sản phong phú (sắt, than đá, đồng, platin) và trình độ kĩ thuật cao hơn mặt bằng châu lục",
+              "Do nhập khẩu 100% nguyên liệu từ châu Nam Cực",
+              "Do không có nhu cầu sử dụng máy móc",
+              "Do dân số toàn bộ làm nông nghiệp"
+            ],
+            answer: 0,
+            explain: "Tài nguyên tại chỗ kết hợp cơ sở hạ tầng phát triển giúp giảm chi phí sản xuất."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 0,
+            prompt: "Trong cơ cấu kinh tế của Cộng hòa Nam Phi, nhóm ngành nào chiếm tỉ trọng cao nhất?",
+            options: [
+              "Dịch vụ và công nghiệp",
+              "Nông – lâm – ngư nghiệp thuần túy",
+              "Khai thác gỗ thủ công",
+              "Chăn nuôi du mục"
+            ],
+            answer: 0,
+            explain: "Cơ cấu kinh tế hiện đại tương đồng với các nước công nghiệp mới."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 2,
+            prompt: "Sản phẩm chăn nuôi truyền thống nổi bật ở các vùng đồng cỏ khô hạn của Nam Phi là:",
+            options: ["Cừu (lấy len, thịt) và bò", "Tuần lộc", "Gấu Bắc Cực", "Chim cánh cụt"],
+            answer: 0,
+            explain: "Chăn nuôi cừu và bò mang lại giá trị xuất khẩu đáng kể."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 0,
+            prompt: "Ngoài công nghiệp khai khoáng, ngành dịch vụ nào phát triển mạnh ở Cộng hòa Nam Phi?",
+            options: [
+              "Du lịch, vận tải biển và tài chính – ngân hàng",
+              "Dịch vụ trượt băng tự nhiên quanh năm",
+              "Vận tải đường sông băng",
+              "Khai thác san hô vùng cực"
+            ],
+            answer: 0,
+            explain: "Cảng biển lớn, cảnh quan đẹp và hệ thống tài chính mạnh thúc đẩy dịch vụ."
+          },
+          {
+            type: "mcq", diff: "Khó", evidenceIdx: 1,
+            prompt: "Để phát triển bền vững hơn, ngành khai khoáng của Cộng hòa Nam Phi cần hướng tới giải pháp nào?",
+            options: [
+              "Tăng cường chế biến sâu, tiết kiệm năng lượng và phục hồi môi trường sau khai thác",
+              "Chỉ bán quặng thô chưa qua chế biến",
+              "Tăng tốc độ khai thác không giới hạn để cạn kiệt sớm",
+              "Bỏ qua toàn bộ tiêu chuẩn an toàn lao động"
+            ],
+            answer: 0,
+            explain: "Chế biến sâu giúp nâng cao giá trị sản phẩm và giảm tác động xấu tới môi trường."
+          },
+          {
+            type: "mcq", diff: "Khó", evidenceIdx: 2,
+            prompt: "Mối liên hệ nào giải thích hợp lí vì sao nông nghiệp Nam Phi vừa phục vụ trong nước vừa xuất khẩu giá trị cao?",
+            options: [
+              "Áp dụng cơ giới hóa – khoa học kĩ thuật cùng đa dạng khí hậu cận nhiệt và nhiệt đới",
+              "Chỉ dựa hoàn toàn vào sức kéo động vật",
+              "Không sử dụng bất kì biện pháp tưới tiêu nào",
+              "Toàn bộ diện tích đều là hoang mạc cát"
+            ],
+            answer: 0,
+            explain: "Nông nghiệp hàng hóa hiện đại giúp Nam Phi có năng suất cao."
+          },
+          {
+            type: "mcq", diff: "Khó", evidenceIdx: 0,
+            prompt: "Dù kinh tế phát triển nhất châu Phi, thách thức xã hội nào vẫn đòi hỏi Cộng hòa Nam Phi tiếp tục giải quyết?",
+            options: [
+              "Chênh lệch giàu nghèo giữa các nhóm dân cư và tỉ lệ thất nghiệp ở một bộ phận lao động",
+              "Thiếu hoàn toàn khoáng sản dưới lòng đất",
+              "Không có đường bờ biển nào",
+              "Dân số giảm xuống dưới 1 triệu người"
+            ],
+            answer: 0,
+            explain: "Giải quyết bất bình đẳng xã hội và tạo việc làm là ưu tiên hàng đầu."
+          }
+        ]
+      },
+      {
+        id: "de3",
+        title: "Đề 3: Tổng hợp Địa lí Nam Phi & liên hệ khu vực",
+        passageTitle: "Tư liệu nhanh – Bài học phát triển từ Cộng hòa Nam Phi",
+        sentences: [
+          "Sự kết hợp giữa vị trí chiến lược, tài nguyên khoáng sản phong phú và hạ tầng tương đối hiện đại giúp Nam Phi dẫn đầu châu Phi.",
+          "Lịch sử vượt qua chế độ A-pác-thai nhấn mạnh giá trị của bình đẳng, đoàn kết và giáo dục.",
+          "Trong tương lai, Nam Phi hướng tới năng lượng sạch, du lịch bền vững và giảm chênh lệch giàu nghèo."
+        ],
+        questions: [
+          {
+            type: "mcq", diff: "Dễ", evidenceIdx: 0,
+            prompt: "Nhận định nào sau đây ĐÚNG về Cộng hòa Nam Phi?",
+            options: [
+              "Nằm ở cực nam châu Phi, có nền kinh tế phát triển nhất châu lục",
+              "Nằm hoàn toàn trong đất liền, không giáp biển",
+              "Không có bất kì loại khoáng sản nào",
+              "Chỉ có một mùa đông lạnh quanh năm"
+            ],
+            answer: 0,
+            explain: "Đây là đặc điểm khái quát cốt lõi của bài học."
+          },
+          {
+            type: "mcq", diff: "Dễ", evidenceIdx: 1,
+            prompt: "Bài học nhân văn lớn nhất từ cuộc đấu tranh chống chế độ A-pác-thai ở Nam Phi là:",
+            options: [
+              "Tôn trọng bình đẳng giữa các chủng tộc, đoàn kết và hòa giải dân tộc",
+              "Phân chia giai cấp ngày càng sâu sắc",
+              "Đóng cửa hoàn toàn với thế giới",
+              "Không coi trọng giáo dục"
+            ],
+            answer: 0,
+            explain: "Bình đẳng và hòa hợp là nền tảng của xã hội ổn định."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 0,
+            prompt: "Điểm khác biệt rõ nhất về kinh tế của Cộng hòa Nam Phi so với nhiều nước khác ở châu Phi là:",
+            options: [
+              "Công nghiệp chế biến và dịch vụ phát triển mạnh hơn, hạ tầng hiện đại hơn",
+              "Hoàn toàn không có đô thị lớn",
+              "Chỉ sống bằng săn bắt hái lượm",
+              "Không có hoạt động xuất khẩu"
+            ],
+            answer: 0,
+            explain: "Nam Phi là đầu tàu kinh tế của khu vực Nam Phi nói riêng và toàn châu lục nói chung."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 2,
+            prompt: "Loại hình du lịch nào ở Nam Phi vừa giúp bảo vệ thiên nhiên vừa tạo nguồn thu lớn?",
+            options: [
+              "Du lịch sinh thái tại các vườn quốc gia và du lịch biển – đô thị tại Kếp-tao",
+              "Du lịch săn bắn trái phép loài quý hiếm",
+              "Du lịch phá rừng lấy đất",
+              "Du lịch khai thác mỏ tự phát"
+            ],
+            answer: 0,
+            explain: "Phát triển du lịch bền vững gắn liền bảo tồn cảnh quan và động vật hoang dã."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 0,
+            prompt: "Những thành phố nổi tiếng của Cộng hòa Nam Phi thường được nhắc tới trong SGK là:",
+            options: [
+              "Prê-tô-ri-a, Kếp-tao, Giô-han-nét-xbớc",
+              "Cai-rô, A-lếch-xan-đri-a",
+              "Tô-ky-ô, Ô-xa-ca",
+              "Pa-ri, Mác-xây"
+            ],
+            answer: 0,
+            explain: "Nam Phi có các đô thị lớn đóng vai trò trung tâm chính trị, cảng biển và tài chính."
+          },
+          {
+            type: "mcq", diff: "Trung bình", evidenceIdx: 2,
+            prompt: "Vì sao Cộng hòa Nam Phi cần tăng cường sử dụng năng lượng tái tạo (Mặt Trời, gió)?",
+            options: [
+              "Giảm phụ thuộc vào nhiệt điện than, hạn chế ô nhiễm không khí và biến đổi khí hậu",
+              "Vì không còn ánh nắng Mặt Trời",
+              "Vì điện gió làm tăng khí thải CO₂",
+              "Vì than đá là năng lượng tái tạo"
+            ],
+            answer: 0,
+            explain: "Chuyển dịch năng lượng xanh giúp phát triển bền vững."
+          },
+          {
+            type: "mcq", diff: "Khó", evidenceIdx: 0,
+            prompt: "Ba yếu tố nào kết hợp tạo nên vị thế dẫn đầu kinh tế của Cộng hòa Nam Phi ở châu Phi?",
+            options: [
+              "Vị trí chiến lược + Tài nguyên khoáng sản phong phú + Hạ tầng và công nghiệp chế biến phát triển",
+              "Khí hậu băng giá + Thiếu khoáng sản + Không giáp biển",
+              "Chỉ có hoang mạc + Không có cảng biển + Chiến tranh liên miên",
+              "Dân số giảm nhanh + Đóng cửa giao thương + Cấm du lịch"
+            ],
+            answer: 0,
+            explain: "Sự hội tụ cả lợi thế tự nhiên và kinh tế – xã hội tạo nên sức mạnh tổng hợp."
+          },
+          {
+            type: "mcq", diff: "Khó", evidenceIdx: 1,
+            prompt: "Khi phân tích bản đồ châu Phi, việc so sánh Nam Phi với các nước vùng xa-ha-ra cho thấy điều gì?",
+            options: [
+              "Vị trí giáp hai đại dương và khí hậu cận nhiệt thuận lợi hơn nhiều so với nội địa khô hạn",
+              "Vùng hoang mạc dễ phát triển nông nghiệp hơn cực nam",
+              "Không có sự khác biệt nào về điều kiện sống",
+              "Khu vực cực nam hoàn toàn không có cảng biển"
+            ],
+            answer: 0,
+            explain: "Vị trí và khí hậu tác động trực tiếp đến mức độ phát triển kinh tế – xã hội."
+          },
+          {
+            type: "mcq", diff: "Khó", evidenceIdx: 2,
+            prompt: "Biện pháp nào góp phần thu hẹp khoảng cách giàu nghèo ở Cộng hòa Nam Phi một cách căn bản?",
+            options: [
+              "Nâng cao chất lượng giáo dục, đào tạo nghề và mở rộng cơ hội việc làm công bằng",
+              "Hạn chế người dân tiếp cận trường học",
+              "Chỉ tập trung phát triển một ngành duy nhất",
+              "Giảm đầu tư vào y tế cơ sở"
+            ],
+            answer: 0,
+            explain: "Đầu tư vào con người tạo cơ hội vươn lên bền vững."
+          },
+          {
+            type: "mcq", diff: "Khó", evidenceIdx: 0,
+            prompt: "Học sinh có thể rút ra kinh nghiệm gì từ sự phát triển của Nam Phi cho việc phát triển kinh tế đất nước?",
+            options: [
+              "Khai thác hợp lí vị trí biển, phát triển chế biến sâu gắn với bảo vệ môi trường và đoàn kết dân tộc",
+              "Chỉ bán tài nguyên thô và bỏ qua giáo dục",
+              "Không cần hợp tác quốc tế",
+              "Ưu tiên phát triển kinh tế bằng mọi giá bất chấp ô nhiễm"
+            ],
+            answer: 0,
+            explain: "Tổng hợp bài học về phát triển kinh tế – xã hội bền vững."
+          }
+        ]
+      }
+    ]
+  }
