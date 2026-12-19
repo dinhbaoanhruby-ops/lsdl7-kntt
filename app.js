@@ -308,16 +308,6 @@ function initQuizShuffle(qData) {
 function openQuiz(subject, lessonId, quizId) {
   activeLesson = findLesson(subject, lessonId);
   activeQuiz = activeLesson.quizzes.find(q => q.id === quizId);
-  function openQuiz(subject, lessonId, quizId) {
-  activeLesson = findLesson(subject, lessonId);
-  activeQuiz = activeLesson.quizzes.find(q => q.id === quizId);
-  if (activeQuiz && Array.isArray(activeQuiz.questions)) {
-    activeQuiz.questions = activeQuiz.questions.map(item => ({
-      ...item,
-      question: item.question || item.q || item.text || "",
-      choices: item.choices || item.options || item.answers || []
-    }));
-  }
   const storeKey = `${lessonId}_${quizId}`;
   if (!state.quizzes[storeKey]) {
     state.quizzes[storeKey] = { answers: {}, firstTry: {}, optOrders: {}, completed: false };
