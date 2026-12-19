@@ -113,25 +113,24 @@ function renderHome() {
     const card = document.createElement("div");
     card.className = "lesson-card";
 
-    const pagesText = lesson.pages || lesson.chapter || "SGK Kết nối tri thức";
-const hasContent = Boolean(
-  lesson.summary ||
-  (Array.isArray(lesson.quizzes) && lesson.quizzes.length > 0) ||
-  (Array.isArray(lesson.evidences) && lesson.evidences.length > 0)
-);
+const pagesText = lesson.pages || lesson.chapter || "SGK Kết nối tri thức";
+    const hasContent = Boolean(
+      lesson.summary ||
+      (Array.isArray(lesson.quizzes) && lesson.quizzes.length > 0) ||
+      (Array.isArray(lesson.evidences) && lesson.evidences.length > 0)
+    );
 
-if (!hasContent) {
-  card.innerHTML = `
-    <div class="lesson-head">
-      <h3 class="lesson-title"><span class="lesson-code">${lesson.code}</span> ${lesson.title}</h3>
-      <span class="progress-tag">Đang cập nhật</span>
-    </div>
-    <p class="lesson-meta">${pagesText} • Khung chương trình HK1</p>
-  `;
-  container.appendChild(card);
-  return;
-}    
-
+    if (!hasContent) {
+      card.innerHTML = `
+        <div class="lesson-head">
+          <h3 class="lesson-title"><span class="lesson-code">${lesson.code}</span> ${lesson.title}</h3>
+          <span class="progress-tag">Đang cập nhật</span>
+        </div>
+        <p class="lesson-meta">${pagesText} • Khung chương trình HK1</p>
+      `;
+      container.appendChild(card);
+      return;
+    }
     let pillsHtml = `
       <button class="pill-btn" onclick="openSummary('${currentTab}', '${lesson.id}')">Ý chính</button>
       <button class="pill-btn" onclick="openPictureQuiz('${currentTab}', '${lesson.id}')">Đố tranh</button>
@@ -154,7 +153,7 @@ if (!hasContent) {
         <h3 class="lesson-title"><span class="lesson-code">${lesson.code}</span> ${lesson.title}</h3>
         <span class="progress-tag">Đã làm ${doneCount}/${totalDe} đề</span>
       </div>
-      <p class="lesson-meta">${lesson.pages}</p>
+      <p class="lesson-meta">${pagesText}</p>
       <div class="pill-grid">${pillsHtml}</div>
     `;
     container.appendChild(card);
