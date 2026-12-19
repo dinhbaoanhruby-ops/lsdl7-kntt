@@ -100,7 +100,15 @@ function renderHome() {
       ch.textContent = lastChapter;
       container.appendChild(ch);
     }
-
+if (!lesson.summary && lesson.evidences?.length) {
+  lesson.summary = lesson.evidences.map(e => `${e.title}: ${e.summary}`).join("\n\n");
+}
+if (!lesson.quizzes && lesson.exams?.length) {
+  lesson.quizzes = lesson.exams;
+}
+if (!lesson.pages) {
+  lesson.pages = lesson.chapter || "";
+}
     const totalDe = lesson.quizzes ? lesson.quizzes.length : 0;
     let doneCount = 0;
     if (lesson.quizzes) {
